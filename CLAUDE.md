@@ -33,7 +33,7 @@ No test or lint commands are configured.
 
 ### Migrations (`migrations/`)
 
-JS-based migration classes with `.up()` methods. Run automatically on dev/start. Tables: users, activity_logs, game_rooms, password_resets.
+JS-based migration classes with `.up()` methods. Run automatically on dev/start. Tables: users, activity_logs, game_rooms, password_resets, quacks_scoreboards, quacks_players.
 
 ### Base Layer
 
@@ -42,6 +42,10 @@ This project extends [nuxt-base](https://github.com/corsacca/nuxt-base) which pr
 ## Game: DOS
 
 2-player Uno variant with real-time WebSocket multiplayer. Flow: host creates room → gets 6-char code → guest joins with code. Players are identified as index 0 (host) or 1 (guest). 60-second grace period on disconnect before cleanup. Special cards include Gift, Fairy Gobble, Flip (transforms card colors/values), Wild+4, Skip.
+
+## Quacks Scoreboard
+
+Shared score and round tracker for a board game played over a video call. A logged-in user creates a board from the dashboard (`POST /api/games/quacks/scoreboards`) and gets a magic link `/games/quacks/<token>`; anyone with the link can edit without logging in. State lives in PostgreSQL (`quacks_scoreboards`, `quacks_players`) and syncs live over `server/api/games/quacks/ws.ts`, which serializes actions per board. Rules and validation: `server/game/quacks/`. Step descriptions, round events, the 50-space track and the rat-tail positions are display data in `app/utils/quacks.ts`.
 
 ## Environment
 

@@ -16,6 +16,19 @@ async function startDosGame() {
     creatingRoom.value = false
   }
 }
+
+const creatingScoreboard = ref(false)
+
+async function startQuacksScoreboard() {
+  creatingScoreboard.value = true
+  try {
+    const data = await $fetch('/api/games/quacks/scoreboards', { method: 'POST' })
+    await router.push(`/games/quacks/${data.token}`)
+  } catch (e: any) {
+    console.error('Failed to create scoreboard:', e)
+    creatingScoreboard.value = false
+  }
+}
 </script>
 
 <template>
@@ -50,6 +63,36 @@ async function startDosGame() {
             @click="startDosGame"
           >
             Start New Game
+          </UButton>
+        </template>
+      </UCard>
+
+      <UCard>
+        <template #header>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-xl text-white"
+              style="background: radial-gradient(circle at 30% 30%, #a855f7, #4c1d95);"
+            >
+              Q
+            </div>
+            <div>
+              <h3 class="text-lg font-bold">Quacks Scoreboard</h3>
+              <p class="text-sm text-(--ui-text-muted)">Shared score tracker</p>
+            </div>
+          </div>
+        </template>
+        <p class="text-(--ui-text-muted) text-sm">
+          Track points and the round for a game of Quacks played over a video call.
+          Share the magic link and anyone who has it can update the board live.
+        </p>
+        <template #footer>
+          <UButton
+            block
+            :loading="creatingScoreboard"
+            @click="startQuacksScoreboard"
+          >
+            New Scoreboard
           </UButton>
         </template>
       </UCard>
