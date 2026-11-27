@@ -64,43 +64,55 @@ onUnmounted(() => { if (confirmTimer) clearTimeout(confirmTimer) })
 </script>
 
 <template>
-  <article class="relative overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10">
-    <div class="absolute inset-y-0 left-0 w-1.5" :style="{ backgroundColor: color.hex }" />
-
-    <form v-if="editing" class="p-3 pl-5 space-y-4" @submit.prevent="saveEdit">
-      <UFormField label="Name">
-        <UInput v-model="editName" :maxlength="QUACKS_MAX_NAME_LENGTH" class="w-full max-w-sm" autofocus />
-      </UFormField>
-      <UFormField label="Color">
-        <GamesQuacksColorPicker v-model="editColor" :taken="takenColors" />
-      </UFormField>
-      <div class="flex flex-wrap items-center gap-2">
-        <UButton type="submit" :disabled="disabled || !editName.trim()">Save</UButton>
-        <UButton color="neutral" variant="ghost" @click="editing = false">Cancel</UButton>
-        <UButton
-          class="ml-auto"
-          color="error"
-          :variant="confirmRemove ? 'solid' : 'soft'"
-          icon="i-lucide-trash-2"
+  <article class="ledger-paper relative rounded-[3px] shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+    <form v-if="editing" class="space-y-4 p-4" @submit.prevent="saveEdit">
+      <label class="block">
+        <span class="ledger-display text-xs uppercase tracking-[0.2em] text-(--ink-soft)">Name</span>
+        <input
+          v-model="editName"
+          :maxlength="QUACKS_MAX_NAME_LENGTH"
+          class="ledger-input ledger-display mt-1 block w-full max-w-sm px-0.5 py-1 text-lg"
+          autofocus
+        >
+      </label>
+      <div>
+        <span class="ledger-display text-xs uppercase tracking-[0.2em] text-(--ink-soft)">Color</span>
+        <GamesQuacksColorPicker v-model="editColor" :taken="takenColors" class="mt-2" />
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          class="ledger-display rounded-[3px] bg-(--rubric) px-4 py-1.5 text-[#fbeee0] shadow-sm hover:bg-(--rubric-dark) disabled:opacity-40"
+          :disabled="disabled || !editName.trim()"
+        >
+          Save
+        </button>
+        <button type="button" class="ledger-display text-(--ink-soft) hover:text-(--ink)" @click="editing = false">Cancel</button>
+        <button
+          type="button"
+          class="ledger-display ml-auto inline-flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 disabled:opacity-40"
+          :class="confirmRemove ? 'bg-(--rubric) text-[#fbeee0]' : 'text-(--rubric) hover:bg-(--rubric)/10'"
           :disabled="disabled"
           @click="removeClicked"
         >
+          <UIcon name="i-lucide-trash-2" class="size-4" />
           {{ confirmRemove ? 'Click again to remove' : 'Remove player' }}
-        </UButton>
+        </button>
       </div>
     </form>
 
-    <div v-else class="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 pl-5">
-      <div class="flex min-w-0 flex-1 items-center gap-1">
-        <span class="truncate font-bold">{{ player.name }}</span>
-        <UButton
-          icon="i-lucide-pencil"
-          size="xs"
-          color="neutral"
-          variant="ghost"
+    <div v-else class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+      <div class="flex min-w-0 flex-1 items-center gap-2.5">
+        <GamesQuacksDrop class="size-4" :color="color.hex" />
+        <span class="ledger-display truncate text-xl leading-none">{{ player.name }}</span>
+        <button
+          type="button"
+          class="shrink-0 rounded p-1 text-(--ink-soft) hover:text-(--ink)"
           :aria-label="`Edit ${player.name}`"
           @click="startEdit"
-        />
+        >
+          <UIcon name="i-lucide-pencil" class="size-3.5" />
+        </button>
         <Transition
           enter-from-class="opacity-0 translate-y-1"
           enter-active-class="transition duration-200"
@@ -110,27 +122,30 @@ onUnmounted(() => { if (confirmTimer) clearTimeout(confirmTimer) })
           <span
             v-if="delta"
             :key="delta"
-            class="rounded-full px-2 py-0.5 text-xs font-bold tabular-nums whitespace-nowrap"
-            :class="delta > 0 ? 'bg-emerald-400 text-emerald-950' : 'bg-rose-400 text-rose-950'"
+            class="ledger-display text-lg font-bold italic tabular-nums whitespace-nowrap"
+            :class="delta > 0 ? 'text-[#2f6b3a]' : 'text-(--rubric)'"
           >
             {{ delta > 0 ? `+${delta}` : `−${Math.abs(delta)}` }}
           </span>
         </Transition>
       </div>
 
-      <form class="flex items-center gap-1.5" @submit.prevent="submitCustom">
-        <UInput
+      <form class="flex items-end gap-2.5" @submit.prevent="submitCustom">
+        <input
           v-model="customPoints"
           type="number"
           inputmode="numeric"
-          placeholder="Points"
-          size="sm"
-          class="w-20"
+          placeholder="points"
+          class="ledger-input ledger-display w-20 px-1 py-0.5 text-right text-lg tabular-nums"
           :aria-label="`Points to add for ${player.name}`"
-        />
-        <UButton type="submit" size="sm" :disabled="disabled || customValue === null">
+        >
+        <button
+          type="submit"
+          class="ledger-display rounded-[3px] bg-(--rubric) px-3.5 py-1 text-[#fbeee0] shadow-sm hover:bg-(--rubric-dark) disabled:opacity-35"
+          :disabled="disabled || customValue === null"
+        >
           {{ customValue !== null && customValue < 0 ? 'Subtract' : 'Add' }}
-        </UButton>
+        </button>
       </form>
     </div>
   </article>

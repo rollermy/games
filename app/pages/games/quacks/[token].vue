@@ -1,9 +1,18 @@
 <script setup lang="ts">
+import '~/assets/css/quacks-ledger.css'
 import { QUACKS_COLORS, QUACKS_MAX_NAME_LENGTH, QUACKS_MAX_PLAYERS, type QuacksColor, type QuacksPlayer } from '../../../../server/game/quacks/types'
 
 definePageMeta({
   layout: 'game',
   gameTitle: 'Quacks Scoreboard'
+})
+
+useHead({
+  link: [
+    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap' }
+  ]
 })
 
 const route = useRoute()
@@ -97,59 +106,60 @@ onUnmounted(() => { if (resetTimer) clearTimeout(resetTimer) })
 </script>
 
 <template>
-  <div class="dark min-h-screen text-white bg-[#1a1426] bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.25),transparent_60%)]">
+  <div class="quacks-ledger ledger-desk dark min-h-screen text-(--paper)">
     <div class="max-w-4xl mx-auto px-4 pt-20 pb-16">
       <!-- Not found -->
       <div v-if="notFound" class="text-center py-24">
-        <UIcon name="i-lucide-search-x" class="size-12 text-white/40 mb-4" />
-        <h2 class="text-2xl font-bold mb-2">Scoreboard not found</h2>
-        <p class="text-white/60 mb-6">Check that the link was copied in full.</p>
-        <UButton to="/dashboard" color="neutral" variant="soft">Go to dashboard</UButton>
+        <UIcon name="i-lucide-search-x" class="size-12 text-(--paper)/40 mb-4" />
+        <h2 class="ledger-display text-3xl mb-2">Scoreboard not found</h2>
+        <p class="italic text-(--paper)/60 mb-6">Check that the link was copied in full.</p>
+        <NuxtLink to="/dashboard" class="ledger-display rounded-[3px] border border-(--gold)/70 px-4 py-2 hover:bg-(--gold)/15">Go to dashboard</NuxtLink>
       </div>
 
       <!-- Loading -->
       <div v-else-if="!state" class="space-y-4">
-        <USkeleton class="h-36 w-full rounded-2xl bg-white/5" />
-        <USkeleton class="h-40 w-full rounded-2xl bg-white/5" />
-        <USkeleton class="h-40 w-full rounded-2xl bg-white/5" />
+        <div class="aspect-[15/12] w-full animate-pulse rounded-md bg-(--paper)/10" />
+        <div class="h-14 w-full animate-pulse rounded-[3px] bg-(--paper)/10" />
       </div>
 
       <template v-else>
         <!-- Share bar -->
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2 text-sm">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-sm italic">
             <span class="relative flex size-2.5">
               <span v-if="connected" class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span class="relative inline-flex size-2.5 rounded-full" :class="connected ? 'bg-emerald-400' : 'bg-amber-400'" />
             </span>
-            <span v-if="connected" class="text-white/70">Live · {{ viewers }} {{ viewers === 1 ? 'person' : 'people' }} here</span>
+            <span v-if="connected" class="text-(--paper)/70">Live · {{ viewers }} {{ viewers === 1 ? 'person' : 'people' }} here</span>
             <span v-else class="text-amber-300">Reconnecting…</span>
           </div>
-          <UButton
-            :icon="copied ? 'i-lucide-check' : 'i-lucide-link'"
-            :color="copied ? 'success' : 'neutral'"
-            variant="soft"
+          <button
+            type="button"
+            class="ledger-display inline-flex items-center gap-2 rounded-[3px] border px-3.5 py-1.5 transition-colors"
+            :class="copied ? 'border-emerald-400/70 text-emerald-300' : 'border-(--gold)/70 text-(--paper) hover:bg-(--gold)/15'"
             @click="copyLink"
           >
+            <UIcon :name="copied ? 'i-lucide-check' : 'i-lucide-link'" class="size-4" />
             {{ copied ? 'Link copied' : 'Copy magic link' }}
-          </UButton>
+          </button>
         </div>
 
         <GamesQuacksScoreTrack :players="players">
           <GamesQuacksRoundTrack :round="state.round" :disabled="!connected" @set-round="setRound" />
-          <p v-if="roundEvent" class="mt-3 hidden sm:flex gap-1.5 text-sm leading-snug text-amber-200/90">
-            <UIcon name="i-lucide-sparkles" class="mt-0.5 size-3.5 shrink-0" />
-            <span><span class="font-semibold">Round {{ state.round }}:</span> {{ roundEvent }}</span>
+          <p v-if="roundEvent" class="mt-4 hidden sm:flex gap-2 text-[15px] italic leading-snug text-(--ink)">
+            <span class="ledger-display not-italic text-(--rubric)">¶</span>
+            <span><span class="ledger-display not-italic text-(--rubric)">Round {{ state.round }}.</span> {{ roundEvent }}</span>
           </p>
-          <GamesQuacksEvaluationSteps class="mt-auto pt-1.5 sm:pt-4" />
+          <GamesQuacksEvaluationSteps class="mt-auto pt-2 sm:pt-4" />
         </GamesQuacksScoreTrack>
-        <p v-if="roundEvent" class="mt-2 flex gap-1.5 text-xs leading-snug text-amber-200/90 sm:hidden">
-          <UIcon name="i-lucide-sparkles" class="mt-px size-3 shrink-0" />
-          <span><span class="font-semibold">Round {{ state.round }}:</span> {{ roundEvent }}</span>
+        <p v-if="roundEvent" class="mt-2 flex gap-1.5 text-sm italic leading-snug text-(--paper)/85 sm:hidden">
+          <span class="ledger-display not-italic text-[#e0806f]">¶</span>
+          <span><span class="ledger-display not-italic text-[#e0806f]">Round {{ state.round }}.</span> {{ roundEvent }}</span>
         </p>
 
         <!-- Players -->
-        <section class="mt-6 grid gap-3 sm:grid-cols-2">
+        <h2 class="ledger-display mt-8 mb-3 text-xs uppercase tracking-[0.25em] text-(--paper)/60">Add points</h2>
+        <section class="grid gap-3 sm:grid-cols-2">
           <GamesQuacksPlayerRow
             v-for="player in players"
             :key="player.id"
@@ -162,7 +172,7 @@ onUnmounted(() => { if (resetTimer) clearTimeout(resetTimer) })
             @remove="removePlayer(player.id)"
           />
 
-          <div v-if="players.length === 0" class="sm:col-span-2 rounded-2xl border border-dashed border-white/15 p-6 text-center text-white/60">
+          <div v-if="players.length === 0" class="sm:col-span-2 rounded-[3px] border border-dashed border-(--paper)/20 p-6 text-center italic text-(--paper)/60">
             Add each player below. Everyone with the link sees changes instantly.
           </div>
         </section>
@@ -170,37 +180,42 @@ onUnmounted(() => { if (resetTimer) clearTimeout(resetTimer) })
         <!-- Add player -->
         <form
           v-if="canAddPlayer"
-          class="mt-6 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 sm:p-5"
+          class="ledger-paper mt-4 rounded-[3px] p-4 sm:p-5 shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
           @submit.prevent="submitNewPlayer"
         >
-          <h3 class="font-semibold mb-3">Add a player</h3>
+          <h3 class="ledger-display mb-3 text-xl">Add a player</h3>
           <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <UInput
+            <input
               v-model="newName"
-              placeholder="Name"
-              size="lg"
+              placeholder="name"
               :maxlength="QUACKS_MAX_NAME_LENGTH"
-              class="sm:flex-1"
+              class="ledger-input ledger-display px-0.5 py-1 text-lg sm:flex-1"
               aria-label="New player name"
-            />
+            >
             <GamesQuacksColorPicker v-model="newColor" :taken="takenColors" />
-            <UButton type="submit" size="lg" icon="i-lucide-user-plus" :disabled="!connected || !newName.trim() || !newColor">
+            <button
+              type="submit"
+              class="ledger-display inline-flex items-center justify-center gap-2 rounded-[3px] bg-(--rubric) px-4 py-1.5 text-[#fbeee0] shadow-sm hover:bg-(--rubric-dark) disabled:opacity-35"
+              :disabled="!connected || !newName.trim() || !newColor"
+            >
+              <UIcon name="i-lucide-user-plus" class="size-4" />
               Add
-            </UButton>
+            </button>
           </div>
         </form>
 
         <!-- Reset -->
         <div v-if="players.length > 0" class="mt-10 flex justify-center">
-          <UButton
-            :color="confirmReset ? 'error' : 'neutral'"
-            :variant="confirmReset ? 'solid' : 'ghost'"
-            icon="i-lucide-rotate-ccw"
+          <button
+            type="button"
+            class="ledger-display inline-flex items-center gap-2 rounded-[3px] px-3 py-1.5 transition-colors disabled:opacity-40"
+            :class="confirmReset ? 'bg-(--rubric) text-[#fbeee0]' : 'text-(--paper)/55 hover:text-(--paper)'"
             :disabled="!connected"
             @click="resetClicked"
           >
+            <UIcon name="i-lucide-rotate-ccw" class="size-4" />
             {{ confirmReset ? 'Click again to reset all scores and go back to round 1' : 'New game' }}
-          </UButton>
+          </button>
         </div>
       </template>
     </div>

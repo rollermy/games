@@ -25,8 +25,8 @@ const options = computed(() => QUACKS_COLORS.map(color => ({
       :aria-label="option.label"
       :title="option.disabled ? `${option.label} (taken)` : option.label"
       :disabled="option.disabled"
-      class="size-8 rounded-full transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-20 disabled:cursor-not-allowed enabled:hover:scale-110"
-      :class="model === option.color ? 'ring-2 ring-white ring-offset-2 ring-offset-[#1a1426] scale-110' : ''"
+      class="size-8 rounded-full ring-1 ring-[rgba(46,31,20,0.45)] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c2b1d] disabled:opacity-20 disabled:cursor-not-allowed enabled:hover:scale-110"
+      :class="model === option.color ? 'ring-2 ring-[#2e1f14] ring-offset-2 ring-offset-[#f2e4c4] scale-110' : ''"
       :style="{ backgroundColor: option.hex }"
       @click="model = option.color"
     >

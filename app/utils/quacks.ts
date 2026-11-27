@@ -30,7 +30,7 @@ export const quacksEvaluationSteps: { letter: string; label: string; description
     letter: 'A',
     label: 'Bonus die',
     icon: 'i-lucide-dice-5',
-    iconClass: 'text-white',
+    iconClass: 'text-(--ink)',
     description: 'Whoever reached the highest scoring space without exploding rolls the bonus die. Tied players all roll.'
   },
   {
@@ -47,31 +47,31 @@ export const quacksEvaluationSteps: { letter: string; label: string; description
     letter: 'C',
     label: 'Rubies',
     icon: 'i-lucide-gem',
-    iconClass: 'text-red-400',
+    iconClass: 'text-(--rubric)',
     description: 'If your scoring space shows a ruby, take one, even if your pot exploded. Exploded pots then choose D or E, not both.'
   },
   {
     letter: 'D',
     label: 'Points',
     icon: 'i-lucide-star',
-    iconClass: 'text-amber-300',
+    iconClass: 'text-(--gold)',
     description: 'Move your scoring marker ahead by the points on your scoring space.'
   },
   {
     letter: 'E',
     label: 'Buy chips',
     icon: 'i-lucide-coins',
-    iconClass: 'text-yellow-300',
+    iconClass: 'text-(--gold)',
     description: 'Spend the coins on your scoring space on 1 or 2 chips of different colors. Leftover coins are lost.'
   },
   {
     letter: 'F',
     label: 'Spend rubies',
     icon: 'i-lucide-gem',
-    iconClass: 'text-red-400',
+    iconClass: 'text-(--rubric)',
     options: [
-      { label: 'Advance starter token', short: 'Advance', icon: 'i-lucide-droplet', iconClass: 'text-sky-300' },
-      { label: 'Refill flask', short: 'Refill', icon: 'i-lucide-flask-conical', iconClass: 'text-sky-300' }
+      { label: 'Advance starter token', short: 'Advance', icon: 'i-lucide-droplet', iconClass: 'text-(--lapis)' },
+      { label: 'Refill flask', short: 'Refill', icon: 'i-lucide-flask-conical', iconClass: 'text-(--lapis)' }
     ],
     description: 'Pay 2 rubies to advance your starter token 1 space, or 2 rubies to refill your flask. You can do this more than once.'
   }
@@ -103,9 +103,9 @@ export const quacksRoundSpecials: Record<number, { text: string; badges: QuacksR
   9: {
     text: 'Last round: everyone draws at the same time on “Stir!”. At the end, trade 5 coins or 2 rubies for 1 victory point, as often as you like.',
     badges: [
-      { label: 'Draw together', short: 'Stir', icon: 'i-lucide-hand', iconClass: 'text-white' },
-      { label: '5 coins = 1 pt', short: '5=1', icon: 'i-lucide-coins', iconClass: 'text-yellow-300' },
-      { label: '2 rubies = 1 pt', short: '2=1', icon: 'i-lucide-gem', iconClass: 'text-red-400' }
+      { label: 'Draw together', short: 'Stir', icon: 'i-lucide-hand', iconClass: 'text-(--ink)' },
+      { label: '5 coins = 1 pt', short: '5=1', icon: 'i-lucide-coins', iconClass: 'text-(--gold)' },
+      { label: '2 rubies = 1 pt', short: '2=1', icon: 'i-lucide-gem', iconClass: 'text-(--rubric)' }
     ]
   }
 }

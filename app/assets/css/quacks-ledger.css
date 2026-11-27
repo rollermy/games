@@ -1,0 +1,142 @@
+.quacks-ledger {
+  --ink: #2e1f14;
+  --ink-soft: rgba(46, 31, 20, 0.66);
+  --ink-faint: rgba(46, 31, 20, 0.3);
+  --paper: #f2e4c4;
+  --paper-light: #fbf3df;
+  --rubric: #9c2b1d;
+  --rubric-dark: #7d2116;
+  --gold: #b07d22;
+  --lapis: #2c4a7a;
+  --desk: #1d140e;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.quacks-ledger .ledger-display {
+  font-family: 'IM Fell English', 'EB Garamond', Georgia, serif;
+}
+
+.ledger-desk {
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(176, 125, 34, 0.22), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.6), transparent 60%),
+    repeating-linear-gradient(91deg, rgba(255, 235, 200, 0.018) 0 2px, transparent 2px 11px);
+}
+
+.ledger-paper {
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 251, 238, 0.6) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(122, 80, 28, 0.3) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Double ruled frame drawn just inside a page's edge. */
+.ledger-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 3px double var(--ink-faint);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ledger-cell {
+  background: rgba(255, 250, 236, 0.5);
+  border: 1px solid rgba(46, 31, 20, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.ledger-cell--ten {
+  background: rgba(214, 170, 80, 0.2);
+  border-color: rgba(138, 96, 24, 0.7);
+}
+
+.ledger-gold {
+  background: linear-gradient(180deg, #e3b955 0%, #a8761c 55%, #6e4a10 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ledger-label {
+  background: var(--paper-light);
+  border: 1px solid rgba(46, 31, 20, 0.38);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(46, 31, 20, 0.22);
+}
+
+.ledger-seal {
+  color: #f8dccd;
+  background: radial-gradient(circle at 35% 30%, #cc4c3c, #93241a 58%, #6a150d);
+  border-radius: 47% 53% 50% 45% / 52% 45% 55% 48%;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 3px rgba(255, 190, 170, 0.14);
+}
+
+/* Glass droplet: a square with one sharp corner, turned so the point faces up. */
+.ledger-drop {
+  aspect-ratio: 1;
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+  background:
+    radial-gradient(circle at 34% 64%, rgba(255, 255, 255, 0.9) 0 9%, rgba(255, 255, 255, 0) 27%),
+    radial-gradient(circle at 60% 42%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.3) 100%),
+    var(--drop-color);
+  border: 1px solid rgba(46, 31, 20, 0.7);
+  box-shadow: 0 1px 1px rgba(46, 31, 20, 0.35);
+}
+
+.ledger-drop--lap {
+  outline: 1.5px solid var(--gold, #b07d22);
+  outline-offset: 1px;
+}
+
+.ledger-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(46, 31, 20, 0.5);
+  color: var(--ink);
+}
+
+.ledger-input::placeholder {
+  color: rgba(46, 31, 20, 0.4);
+  font-style: italic;
+}
+
+.ledger-input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.ledger-input::-webkit-outer-spin-button,
+.ledger-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ledger-input:focus {
+  outline: none;
+  border-bottom-color: var(--rubric);
+}
+
+.ledger-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ledger-flicker 1.7s ease-in-out infinite;
+}
+
+@keyframes ledger-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); }
+  25% { transform: scale(0.94, 1.08) rotate(1.5deg); }
+  50% { transform: scale(1.04, 0.95) rotate(-0.5deg); opacity: 0.92; }
+  75% { transform: scale(0.97, 1.05) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-flame { animation: none; }
+}

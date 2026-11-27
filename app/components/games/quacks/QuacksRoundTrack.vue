@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { QUACKS_ROUNDS } from '../../../../server/game/quacks/types'
 
-const props = defineProps<{
+defineProps<{
   round: number
   disabled: boolean
 }>()
@@ -11,55 +11,56 @@ const emit = defineEmits<{
 }>()
 
 const rounds = Array.from({ length: QUACKS_ROUNDS }, (_, i) => i + 1)
-const progress = computed(() => (props.round - 1) / (QUACKS_ROUNDS - 1))
 </script>
 
 <template>
   <section>
-    <p class="mb-2 text-2xl sm:text-3xl font-bold tabular-nums leading-none">
-      <span class="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-white/50 align-middle mr-1">Round</span>
-      {{ round }}<span class="text-white/40 text-base sm:text-xl font-medium"> of {{ QUACKS_ROUNDS }}</span>
+    <p class="ledger-display flex items-baseline gap-1.5 sm:gap-2.5 leading-none">
+      <span class="text-[8px] sm:text-xs uppercase tracking-[0.25em] text-(--ink-soft)">Round</span>
+      <span class="text-lg sm:text-4xl text-(--rubric)">{{ round }}</span>
+      <span class="text-[10px] sm:text-lg italic text-(--ink-soft)">of {{ QUACKS_ROUNDS }}</span>
     </p>
 
-    <div class="relative">
-      <div class="absolute left-3.5 right-3.5 sm:left-4.5 sm:right-4.5 top-3.5 sm:top-4.5 -translate-y-1/2 h-1 rounded-full bg-white/10" />
-      <div
-        class="absolute left-3.5 sm:left-4.5 top-3.5 sm:top-4.5 -translate-y-1/2 h-1 rounded-full bg-amber-300/60 transition-all duration-500"
-        :style="{ width: `calc((100% - 2.25rem) * ${progress})` }"
-      />
+    <div class="relative mt-1 sm:mt-3">
+      <div class="absolute inset-x-0 top-7 sm:top-20 h-px bg-(--ink-faint)" />
       <ol class="relative flex justify-between">
-        <li v-for="r in rounds" :key="r" class="flex w-7 sm:w-9 shrink-0 flex-col" :class="r === QUACKS_ROUNDS ? 'items-end' : 'items-center'">
+        <li v-for="r in rounds" :key="r" class="flex w-5 sm:w-12 shrink-0 flex-col items-center">
           <button
             type="button"
-            class="size-7 sm:size-9 rounded-full text-xs sm:text-sm font-bold tabular-nums transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed"
-            :class="r === round
-              ? 'bg-amber-300 text-amber-950 scale-110 shadow-[0_0_0_3px_rgba(252,211,77,0.25),0_0_18px_rgba(252,211,77,0.5)]'
-              : r < round
-                ? 'bg-[#3a2f4f] text-white/60 hover:bg-[#4a3d63]'
-                : 'bg-[#1a1426] text-white/70 ring-1 ring-white/25 hover:ring-white/60'"
+            class="group flex flex-col items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--rubric) disabled:cursor-not-allowed"
             :aria-label="`Round ${r}`"
             :aria-current="r === round ? 'step' : undefined"
             :title="quacksRoundSpecials[r] ? `Round ${r}: ${quacksRoundSpecials[r].text}` : `Round ${r}`"
             :disabled="disabled"
             @click="r !== round && emit('setRound', r)"
           >
-            {{ r }}
+            <GamesQuacksCandle
+              :state="r < round ? 'past' : r === round ? 'current' : 'future'"
+              class="h-7 w-3.5 sm:h-20 sm:w-10 transition-transform duration-200 group-enabled:group-hover:-translate-y-0.5"
+            />
+            <span
+              class="ledger-display mt-0.5 sm:mt-1.5 text-[9px] sm:text-lg leading-none tabular-nums"
+              :class="r === round ? 'text-(--rubric) font-bold' : 'text-(--ink-soft)'"
+            >
+              {{ r }}
+            </span>
           </button>
+
           <ul
             v-if="quacksRoundSpecials[r]"
-            class="mt-1 sm:mt-2 flex flex-col gap-0.5 sm:gap-1"
-            :class="r === QUACKS_ROUNDS ? 'items-end' : 'items-center'"
+            class="mt-0.5 sm:mt-1.5 flex flex-col gap-px sm:gap-1"
+            :class="r === QUACKS_ROUNDS ? 'items-end self-end' : 'items-center'"
             :title="quacksRoundSpecials[r].text"
           >
             <li
               v-for="badge in quacksRoundSpecials[r].badges"
               :key="badge.label"
-              class="flex items-center gap-0.5 sm:gap-1 whitespace-nowrap text-[7px] sm:text-[11px] leading-none text-white/75"
+              class="flex items-center gap-0.5 sm:gap-1 whitespace-nowrap text-[7px] sm:text-xs italic leading-none text-(--ink)"
               :class="quacksRoundSpecials[r].badges.length === 1 ? 'flex-col' : ''"
             >
               <span
                 v-if="badge.chip"
-                class="flex size-2.5 sm:size-4 shrink-0 items-center justify-center rounded-full ring-1 ring-white/40 text-[6px] sm:text-[9px] font-bold text-black"
+                class="flex size-2.5 sm:size-4 shrink-0 items-center justify-center rounded-full ring-1 ring-(--ink-soft) text-[6px] sm:text-[9px] font-bold not-italic text-(--ink)"
                 :style="{ backgroundColor: badge.chip }"
               >{{ badge.chipText }}</span>
               <UIcon v-else-if="badge.icon" :name="badge.icon" class="size-2.5 sm:size-4 shrink-0" :class="badge.iconClass" />
