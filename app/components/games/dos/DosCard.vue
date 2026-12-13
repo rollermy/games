@@ -23,7 +23,7 @@ const isWaffle = computed(() => props.card.value === 'Waffle Exchange')
 // Flipped suits get same-color fairies; fruit-themed normal suits (raspberry, leaf,
 // blueberry, waffle) carry their theme in the card texture, like the waffle does
 const SUIT_ART_COLORS = ['lavender', 'skyblue', 'teal', 'indigo']
-const FRUIT_COLORS = ['red', 'green', 'blue']
+const FRUIT_COLORS = ['red', 'yellow', 'green', 'blue']
 const hasSuitArt = computed(() => SUIT_ART_COLORS.includes(props.card.color))
 const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.card.color !== '' && !hasSuitArt.value && !FRUIT_COLORS.includes(props.card.color))
 
