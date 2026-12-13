@@ -297,16 +297,70 @@
 }
 
 .card-half-text {
-  font-size: 0.55em;
+  font-size: 0.5em;
   line-height: 1.1em;
   text-align: center;
-  color: #d00000;
-  text-shadow: none;
-  background-color: rgba(0, 0, 0, 0.05);
+  color: #7b1fa2;
+  text-shadow: 0 0 3px #fff, 0 0 6px #fff;
+  background-color: rgba(255, 255, 255, 0.85);
   position: relative;
   z-index: 5;
   padding: 2px 4px;
-  border-radius: 3px;
+  border-radius: 6px;
+  box-shadow: 0 0 6px rgba(243, 210, 122, 0.8);
+}
+
+/* Half it up! art: fairies dancing in a ring with waffles */
+.half-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.half-fairy {
+  animation: halfFairyDance 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.half-fairy-wings {
+  animation: halfWingFlap 0.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.half-wand-star {
+  animation: halfStarTwinkle 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.half-waffle {
+  animation: halfWaffleBob 2.4s ease-in-out infinite;
+}
+
+@keyframes halfFairyDance {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  25% { transform: translateY(-2.5px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(8deg); }
+  75% { transform: translateY(-2.5px) rotate(0deg); }
+}
+
+@keyframes halfWingFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.7); }
+}
+
+@keyframes halfStarTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.6); }
+}
+
+@keyframes halfWaffleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
 }
 
 /* Waffle Exchange card: a waffle iron on a warm batter background */

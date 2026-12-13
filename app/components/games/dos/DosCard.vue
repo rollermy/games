@@ -18,6 +18,40 @@ const isFairyGobble = computed(() => props.card.value === 'Fairy Gobble')
 const isHalfCard = computed(() => props.card.value === 'Half it up!')
 const isWaffle = computed(() => props.card.value === 'Waffle Exchange')
 const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.card.color !== '')
+
+// Half it up! art: four dancing fairies, one per suit of the side in play.
+// The game page provides the flip state; without it (e.g. previews) show the normal side.
+const dosFlipped = inject<Ref<boolean>>('dosFlipped', ref(false))
+const halfId = useId()
+const HALF_FAIRIES = {
+  normal: [
+    { dress: '#f48fb1', shade: '#c2185b' }, // pink
+    { dress: '#e0a03a', shade: '#8a4f12', waffle: true }, // waffle
+    { dress: '#43a047', shade: '#1b5e20' }, // green
+    { dress: '#1e88e5', shade: '#0d47a1' } // blue
+  ],
+  flipped: [
+    { dress: '#9c64a6', shade: '#5e35b1' }, // lavender
+    { dress: '#4fc3f7', shade: '#0277bd' }, // sky blue
+    { dress: '#00897b', shade: '#004d40' }, // teal
+    { dress: '#3949ab', shade: '#1a237e' } // indigo
+  ]
+}
+const FAIRY_SPOTS = [
+  { x: 17, y: 27, flip: false },
+  { x: 59, y: 27, flip: true },
+  { x: 59, y: 91, flip: true },
+  { x: 17, y: 91, flip: false }
+]
+const halfFairies = computed(() =>
+  (dosFlipped.value ? HALF_FAIRIES.flipped : HALF_FAIRIES.normal).map((c, i) => ({ ...c, ...FAIRY_SPOTS[i]! }))
+)
+const HALF_WAFFLES = [
+  { x: 38, y: 12, r: 7 },
+  { x: 38, y: 105, r: 7 },
+  { x: 7, y: 7, r: 4 },
+  { x: 69, y: 109, r: 4 }
+]
 </script>
 
 <template>
@@ -32,7 +66,62 @@ const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.c
   >
     <template v-if="!faceDown">
       <span v-if="isFairyGobble" class="card-fairy-gobble-text">Fairy Gobble</span>
-      <span v-else-if="isHalfCard" class="card-half-text">Half it up!</span>
+      <template v-else-if="isHalfCard">
+        <svg class="half-art" viewBox="0 0 76 116" aria-hidden="true">
+          <defs>
+            <pattern :id="`${halfId}-grid`" width="2.6" height="2.6" patternUnits="userSpaceOnUse">
+              <rect width="2.6" height="2.6" fill="#e0a03a" />
+              <rect x="0.5" y="0.5" width="1.6" height="1.6" rx="0.3" fill="#b8711c" />
+            </pattern>
+          </defs>
+          <!-- Fairy ring the dancers circle around -->
+          <ellipse cx="38" cy="58" rx="27" ry="40" fill="none" stroke="#f3d27a" stroke-width="0.8" stroke-dasharray="1.5 2.5" opacity="0.8" />
+          <!-- Waffles -->
+          <g v-for="(w, i) in HALF_WAFFLES" :key="`w${i}`" :transform="`translate(${w.x} ${w.y})`">
+            <g class="half-waffle" :style="{ animationDelay: `${i * 0.6}s` }">
+              <circle :r="w.r" fill="#e0a03a" stroke="#8a4f12" stroke-width="0.6" />
+              <g stroke="#a8641c" :stroke-width="w.r > 5 ? 1 : 0.7">
+                <line :x1="-w.r * 0.33" :y1="-w.r * 0.94" :x2="-w.r * 0.33" :y2="w.r * 0.94" />
+                <line :x1="w.r * 0.33" :y1="-w.r * 0.94" :x2="w.r * 0.33" :y2="w.r * 0.94" />
+                <line :x1="-w.r * 0.94" :y1="-w.r * 0.33" :x2="w.r * 0.94" :y2="-w.r * 0.33" />
+                <line :x1="-w.r * 0.94" :y1="w.r * 0.33" :x2="w.r * 0.94" :y2="w.r * 0.33" />
+              </g>
+              <ellipse :cx="-w.r * 0.3" :cy="-w.r * 0.35" :rx="w.r * 0.35" :ry="w.r * 0.2" fill="#fff3c4" opacity="0.6" />
+            </g>
+          </g>
+          <!-- Dancing fairies -->
+          <g v-for="(f, i) in halfFairies" :key="`f${i}`" :transform="`translate(${f.x} ${f.y})${f.flip ? ' scale(-1 1)' : ''}`">
+            <g class="half-fairy" :style="{ animationDelay: `${i * -0.45}s` }">
+              <!-- Wings -->
+              <g class="half-fairy-wings" :style="{ animationDelay: `${i * -0.15}s` }">
+                <ellipse cx="-5" cy="-3" rx="5.5" ry="3.2" transform="rotate(-30 -5 -3)" fill="#ffffff" fill-opacity="0.75" :stroke="f.dress" stroke-width="0.6" />
+                <ellipse cx="5" cy="-3" rx="5.5" ry="3.2" transform="rotate(30 5 -3)" fill="#ffffff" fill-opacity="0.75" :stroke="f.dress" stroke-width="0.6" />
+                <ellipse cx="-3.5" cy="2" rx="3" ry="2" transform="rotate(25 -3.5 2)" fill="#ffffff" fill-opacity="0.6" :stroke="f.dress" stroke-width="0.5" />
+                <ellipse cx="3.5" cy="2" rx="3" ry="2" transform="rotate(-25 3.5 2)" fill="#ffffff" fill-opacity="0.6" :stroke="f.dress" stroke-width="0.5" />
+              </g>
+              <!-- Arms raised, one waving a wand -->
+              <g stroke="#f5c9a8" stroke-width="1.1" stroke-linecap="round" fill="none">
+                <path d="M-1 -3 Q-4 -6 -6 -10" />
+                <path d="M1 -3 Q4 -4 6.5 -7" />
+              </g>
+              <line x1="6.5" y1="-7" x2="9" y2="-11" :stroke="f.shade" stroke-width="0.6" />
+              <path d="M9 -13.2 L9.6 -11.6 L11.2 -11 L9.6 -10.4 L9 -8.8 L8.4 -10.4 L6.8 -11 L8.4 -11.6 Z" fill="#ffd54f" class="half-wand-star" />
+              <!-- Legs mid-step -->
+              <g stroke="#f5c9a8" stroke-width="1.1" stroke-linecap="round">
+                <line x1="-1.5" y1="6" x2="-3.5" y2="10" />
+                <line x1="1.5" y1="6" x2="4" y2="8.5" />
+              </g>
+              <!-- Twirling dress -->
+              <path d="M0 -4 L-6.5 6.5 Q0 8.5 6.5 6.5 Z" :fill="f.waffle ? `url(#${halfId}-grid)` : f.dress" :stroke="f.shade" stroke-width="0.6" stroke-linejoin="round" />
+              <!-- Head and hair -->
+              <circle cx="0" cy="-7" r="3" fill="#ffe0c8" />
+              <path d="M-3.2 -7 Q-3 -10.6 0 -10.4 Q3.2 -10.6 3.2 -7 Q1.8 -9 0 -8.6 Q-1.8 -9 -3.2 -7 Z" :fill="f.shade" />
+              <circle cx="0" cy="-10.6" r="1.1" :fill="f.dress" />
+            </g>
+          </g>
+        </svg>
+        <span class="card-half-text">Half it up!</span>
+      </template>
       <template v-else-if="isWaffle">
         <svg class="waffle-iron" viewBox="0 0 76 84" aria-hidden="true">
           <defs>
