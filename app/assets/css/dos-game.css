@@ -31,20 +31,16 @@
 
 /* Card colors */
 .dos-card.red {
-  /* Baby pink (the "red" suit in normal mode) */
-  background-color: #f8bbd0;
-  color: #5a1f3a;
-  text-shadow: 0 1px 1px rgba(255,255,255,0.6);
+  /* Raspberry (the pink suit in normal mode): packed pink drupelets */
+  background-color: #e2558a;
+  color: #4a0f2a;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.7);
   background-image:
-    radial-gradient(circle at 70% 25%, #fff0f5 0%, transparent 30%),
-    radial-gradient(circle at 25% 25%, #fff0f5 0%, transparent 20%),
-    radial-gradient(circle at 50% 40%, #fce4ec 0%, transparent 35%),
-    radial-gradient(circle at 80% 60%, #f8a5c2 0%, transparent 25%),
-    radial-gradient(circle at 20% 60%, #f8a5c2 0%, transparent 25%),
-    radial-gradient(circle at 50% 80%, #f48fb1 0%, transparent 35%),
-    linear-gradient(135deg, #f48fb1 0%, #f8bbd0 40%, #fcd5e2 60%, #fff0f5 100%);
-  box-shadow: 0 2px 10px rgba(240, 98, 146, 0.35);
-  border-image: linear-gradient(135deg, #fff0f5, #f8bbd0, #f48fb1) 1;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='9' viewBox='0 0 10 9'%3E %3Cdefs%3E%3CradialGradient id='d' cx='35%' cy='35%' r='70%'%3E%3Cstop offset='0' stop-color='%23fcc3d7'/%3E%3Cstop offset='.45' stop-color='%23f27aa6'/%3E%3Cstop offset='1' stop-color='%23c93a72'/%3E%3C/radialGradient%3E%3C/defs%3E %3Cg fill='url(%23d)' stroke='%23a8285c' stroke-width='.4'%3E %3Ccircle cx='0' cy='0' r='2.7'/%3E%3Ccircle cx='10' cy='0' r='2.7'/%3E%3Ccircle cx='5' cy='4.5' r='2.7'/%3E%3Ccircle cx='0' cy='9' r='2.7'/%3E%3Ccircle cx='10' cy='9' r='2.7'/%3E%3C/g%3E %3Cg fill='%23fff' fill-opacity='.75'%3E%3Ccircle cx='4.1' cy='3.6' r='.6'/%3E%3Ccircle cx='-.9' cy='8.1' r='.6'/%3E%3Ccircle cx='9.1' cy='8.1' r='.6'/%3E%3Ccircle cx='9.1' cy='-.9' r='.6'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #f8a5c2 0%, #e2558a 60%, #b83270 100%);
+  background-size: 10px 9px, 100% 100%;
+  box-shadow: 0 2px 10px rgba(201, 58, 114, 0.45);
+  border-image: linear-gradient(135deg, #fce4ec, #f06292, #a8285c) 1;
 }
 
 .dos-card.yellow {
@@ -65,31 +61,27 @@
 }
 
 .dos-card.green {
-  background-color: #43a047;
+  /* Leaves (the green suit in normal mode): overlapping leaves */
+  background-color: #2e7d32;
   background-image:
-    radial-gradient(circle at 70% 25%, #c8e6c9 0%, transparent 30%),
-    radial-gradient(circle at 25% 25%, #c8e6c9 0%, transparent 20%),
-    radial-gradient(circle at 50% 40%, #81c784 0%, transparent 35%),
-    radial-gradient(circle at 80% 60%, #4caf50 0%, transparent 25%),
-    radial-gradient(circle at 20% 60%, #4caf50 0%, transparent 25%),
-    radial-gradient(circle at 50% 80%, #1b5e20 0%, transparent 35%),
-    linear-gradient(135deg, #1b5e20 0%, #43a047 40%, #66bb6a 60%, #c8e6c9 100%);
-  box-shadow: 0 2px 10px rgba(27, 94, 32, 0.4);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E %3Cg transform='translate(6 12) rotate(-35)'%3E%3Cpath d='M0 9 Q7 0 0 -9 Q-7 0 0 9 Z' fill='%234caf50' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 8 L0 -8 M0 -1 L3 -4 M0 -1 L-3 -4 M0 4 L3 1 M0 4 L-3 1' stroke='%23a5d6a7' stroke-width='.5' fill='none'/%3E%3C/g%3E %3Cg transform='translate(17 6) rotate(40)'%3E%3Cpath d='M0 7 Q5.5 0 0 -7 Q-5.5 0 0 7 Z' fill='%2381c784' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 6 L0 -6 M0 -1 L2.4 -3.4 M0 -1 L-2.4 -3.4 M0 3 L2.4 .6 M0 3 L-2.4 .6' stroke='%23e8f5e9' stroke-width='.45' fill='none'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E %3Cg transform='translate(6 12) rotate(-35)'%3E%3Cpath d='M0 9 Q7 0 0 -9 Q-7 0 0 9 Z' fill='%234caf50' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 8 L0 -8 M0 -1 L3 -4 M0 -1 L-3 -4 M0 4 L3 1 M0 4 L-3 1' stroke='%23a5d6a7' stroke-width='.5' fill='none'/%3E%3C/g%3E %3Cg transform='translate(17 6) rotate(40)'%3E%3Cpath d='M0 7 Q5.5 0 0 -7 Q-5.5 0 0 7 Z' fill='%2381c784' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 6 L0 -6 M0 -1 L2.4 -3.4 M0 -1 L-2.4 -3.4 M0 3 L2.4 .6 M0 3 L-2.4 .6' stroke='%23e8f5e9' stroke-width='.45' fill='none'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+  background-position: 0 0, 11px 11px, 0 0;
+  box-shadow: 0 2px 10px rgba(27, 94, 32, 0.45);
   border-image: linear-gradient(135deg, #c8e6c9, #43a047, #1b5e20) 1;
 }
 
 .dos-card.blue {
-  background-color: #1e88e5;
+  /* Blueberries (the blue suit in normal mode): a pile of dusty berries */
+  background-color: #1e3a9e;
   background-image:
-    radial-gradient(circle at 70% 25%, #e3f2fd 0%, transparent 30%),
-    radial-gradient(circle at 25% 25%, #e3f2fd 0%, transparent 20%),
-    radial-gradient(circle at 50% 40%, #90caf9 0%, transparent 35%),
-    radial-gradient(circle at 80% 60%, #42a5f5 0%, transparent 25%),
-    radial-gradient(circle at 20% 60%, #42a5f5 0%, transparent 25%),
-    radial-gradient(circle at 50% 80%, #0d47a1 0%, transparent 35%),
-    linear-gradient(135deg, #0d47a1 0%, #1e88e5 40%, #64b5f6 60%, #e3f2fd 100%);
-  box-shadow: 0 2px 10px rgba(13, 71, 161, 0.4);
-  border-image: linear-gradient(135deg, #e3f2fd, #1e88e5, #0d47a1) 1;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 14 12'%3E %3Cdefs%3E%3CradialGradient id='b' cx='35%' cy='32%' r='75%'%3E%3Cstop offset='0' stop-color='%239fb4ff'/%3E%3Cstop offset='.4' stop-color='%234a64d8'/%3E%3Cstop offset='1' stop-color='%231c2a85'/%3E%3C/radialGradient%3E %3Cg id='c'%3E%3Cpath d='M0 -1.2 L.4 -.4 L1.2 -.4 L.6 .2 L.8 1 L0 .5 L-.8 1 L-.6 .2 L-1.2 -.4 L-.4 -.4 Z' fill='%230d1442'/%3E%3C/g%3E%3C/defs%3E %3Cg fill='url(%23b)' stroke='%239fa8da' stroke-width='.4'%3E %3Ccircle cx='0' cy='0' r='3.8'/%3E%3Ccircle cx='14' cy='0' r='3.8'/%3E%3Ccircle cx='7' cy='6' r='3.8'/%3E%3Ccircle cx='0' cy='12' r='3.8'/%3E%3Ccircle cx='14' cy='12' r='3.8'/%3E%3C/g%3E %3Cuse href='%23c' x='7.6' y='6.4'/%3E%3Cuse href='%23c' x='.6' y='12.4'/%3E%3Cuse href='%23c' x='14.6' y='12.4'/%3E%3Cuse href='%23c' x='.6' y='.4'/%3E%3Cuse href='%23c' x='14.6' y='.4'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #283593 0%, #1e3a9e 50%, #1565c0 100%);
+  background-size: 14px 12px, 100% 100%;
+  box-shadow: 0 2px 10px rgba(13, 71, 161, 0.45);
+  border-image: linear-gradient(135deg, #e3f2fd, #3f51b5, #1a237e) 1;
 }
 
 /* Flipped card colors */
@@ -181,9 +173,6 @@
 }
 
 /* Butterfly wing vein patterns */
-.dos-card.red::before,
-.dos-card.green::before,
-.dos-card.blue::before,
 .dos-card.lavender::before,
 .dos-card.skyblue::before,
 .dos-card.teal::before,
@@ -203,9 +192,6 @@
   pointer-events: none;
 }
 
-.dos-card.red::after,
-.dos-card.green::after,
-.dos-card.blue::after,
 .dos-card.lavender::after,
 .dos-card.skyblue::after,
 .dos-card.teal::after,
@@ -249,6 +235,20 @@
   background-image:
     radial-gradient(ellipse 22px 14px at 50% 46%, rgba(255,246,200,0.75) 0%, rgba(255,230,150,0.35) 60%, transparent 100%),
     radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.25) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* Fruit suits: a soft highlight over the texture, like the waffle's butter */
+.dos-card.red::after,
+.dos-card.green::after,
+.dos-card.blue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.3) 0%, transparent 45%),
+    radial-gradient(ellipse at 75% 90%, rgba(0,0,0,0.18) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -348,21 +348,6 @@
   width: 100%;
   height: 100%;
   z-index: 3;
-}
-
-.suit-bob {
-  animation: halfWaffleBob 2.6s ease-in-out infinite;
-}
-
-.suit-sway {
-  animation: suitSway 3s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-
-@keyframes suitSway {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(6deg); }
 }
 
 @keyframes halfFairyDance {
