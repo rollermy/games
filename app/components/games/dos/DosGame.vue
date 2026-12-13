@@ -158,14 +158,19 @@ onUnmounted(() => {
 
 function getColorHex(color: string): string {
   const map: Record<string, string> = {
-    red: '#e53935', yellow: '#fbc02d', green: '#43a047', blue: '#1e88e5',
+    red: '#f8bbd0', yellow: '#d99a3e', green: '#43a047', blue: '#1e88e5',
     lavender: '#9c64a6', skyblue: '#48c9b0', teal: '#00897b', indigo: '#1a237e'
   }
   return map[color] || '#888'
 }
 
+function colorLabel(color: string): string {
+  const labels: Record<string, string> = { red: 'pink', yellow: 'waffle' }
+  return labels[color] ?? color
+}
+
 function needsDarkText(color: string): boolean {
-  return ['yellow', 'skyblue'].includes(color)
+  return ['red', 'yellow', 'skyblue'].includes(color)
 }
 </script>
 
@@ -217,7 +222,7 @@ function needsDarkText(color: string): boolean {
             class="inline-block px-2 py-1 rounded font-bold text-sm"
             :style="{ background: getColorHex(state.chosenWildColor), color: needsDarkText(state.chosenWildColor) ? '#222' : '#fff' }"
           >
-            {{ state.chosenWildColor }}
+            {{ colorLabel(state.chosenWildColor) }}
           </span>
         </div>
       </div>
