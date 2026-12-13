@@ -53,7 +53,7 @@ async function startQuacksScoreboard() {
           </div>
         </template>
         <p class="text-(--ui-text-muted) text-sm">
-          An Uno variant with special cards like Gift, Fairy Gobble, Flip, and Half it up!
+          An Uno variant with special cards like Gift, Fairy Gobble, Flip, Half it up! and Waffle Exchange.
           Play against a friend in real-time.
         </p>
         <template #footer>

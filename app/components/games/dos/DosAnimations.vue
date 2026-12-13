@@ -5,6 +5,7 @@ type AnimationEvent =
   | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
+  | { kind: 'waffleExchange'; playerIndex: number }
   | { kind: 'victory'; winnerIndex: number; winnerName: string }
   | { kind: 'announcement'; text: string; playerIndex: number }
   | { kind: 'cardsDrawn'; playerIndex: number; count: number }
@@ -110,6 +111,7 @@ function processNext() {
     case 'fairyGobble': playFairyGobbleAnimation(next.thiefIndex, next.victimIndex, next.stolenCardIndex); break
     case 'flip': playFlipAnimation(next.isNowFlipped); break
     case 'halfItUp': playHalfItUpAnimation(next.removedCards); break
+    case 'waffleExchange': scheduleNext(2600); break
     case 'victory': playVictoryAnimation(); break
     case 'announcement': playAnnouncement(next.text, next.playerIndex); scheduleNext(2000); break
     case 'cardsDrawn': scheduleNext(1000); break
@@ -822,6 +824,22 @@ defineExpose({ processNext })
       :style="{ left: dot.left, top: dot.top, width: dot.size + 'px', height: dot.size + 'px', background: dot.color }"
     />
   </div>
+
+  <!-- ═══ WAFFLE EXCHANGE ═══ -->
+  <template v-if="currentAnim?.kind === 'waffleExchange'">
+    <div class="dos-waffle-banner">
+      <GamesDosCard :card="{ color: 'white', value: 'Waffle Exchange' }" />
+      WAFFLE EXCHANGE!
+    </div>
+    <p class="dos-waffle-subtitle">
+      <template v-if="opponents.length === 1">
+        {{ playerNames[currentAnim.playerIndex] }} swapped hands!
+      </template>
+      <template v-else>
+        {{ playerNames[currentAnim.playerIndex] }} made everyone pass their hand to the left!
+      </template>
+    </p>
+  </template>
 
   <!-- ═══ VICTORY ANIMATION ═══ -->
   <div v-if="currentAnim?.kind === 'victory'" class="dos-victory-overlay">
