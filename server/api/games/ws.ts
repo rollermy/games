@@ -114,7 +114,7 @@ export default defineWebSocketHandler({
       playerIndex = 0
     } else {
       // Guest
-      if (room.status !== 'waiting' && room.status !== 'playing') {
+      if (room.status !== 'waiting' && room.status !== 'playing' && room.status !== 'finished') {
         send(peer, { type: 'error', message: 'Room is not available' })
         peer.close(4002, 'Room not available')
         return
@@ -139,6 +139,11 @@ export default defineWebSocketHandler({
             peer.close(4002, 'Game in progress')
             return
           }
+        } else if (room.status !== 'waiting') {
+          // Only players already seated may rejoin a started or finished game
+          send(peer, { type: 'error', message: 'Room is not available' })
+          peer.close(4002, 'Room not available')
+          return
         } else {
           if (lobby.length >= 6) {
             send(peer, { type: 'error', message: 'Room is full (max 6 players)' })
@@ -375,6 +380,12 @@ export default defineWebSocketHandler({
   async close(peer) {
     const ctx = peerContexts.get(peer.id)
     if (!ctx) return
+    peerContexts.delete(peer.id)
+
+    // A page refresh can open the new socket before the old one finishes closing.
+    // If a newer connection already holds this seat, leave the seat alone.
+    const seatPeer = roomPeers.get(ctx.roomCode)?.get(ctx.playerIndex)
+    if (seatPeer && seatPeer.id !== peer.id) return
 
     const game = getGame(ctx.roomCode)
     if (game) {
@@ -416,7 +427,5 @@ export default defineWebSocketHandler({
         }
       }
     }
-
-    peerContexts.delete(peer.id)
   }
 })
