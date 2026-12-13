@@ -42,7 +42,7 @@ async function startQuacksScoreboard() {
           <div class="flex items-center gap-3">
             <div
               class="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-xl"
-              style="background: linear-gradient(135deg, #e53935 25%, #fbc02d 50%, #43a047 75%, #1e88e5 100%); color: #222;"
+              style="background: linear-gradient(135deg, #f8bbd0 25%, #d99a3e 50%, #43a047 75%, #1e88e5 100%); color: #222;"
             >
               D
             </div>

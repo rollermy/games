@@ -76,7 +76,7 @@ const PRESENT_COLORS = [
 ]
 const presentColor = ref(PRESENT_COLORS[0])
 
-const GLITTER_COLORS = ['gold', 'silver', '#e53935', '#fbc02d', '#43a047', '#1e88e5']
+const GLITTER_COLORS = ['gold', 'silver', '#f8bbd0', '#d99a3e', '#43a047', '#1e88e5']
 const TRAIL_COLORS = ['gold', '#fff', '#ffd600', '#ff4081', '#e040fb', '#40c4ff']
 
 let animTimer: ReturnType<typeof setTimeout> | null = null
@@ -366,7 +366,7 @@ function playFlipAnimation(isNowFlipped: boolean) {
   flipLights.value = []
   flipSubtitleText.value = isNowFlipped ? 'Transforming all cards!' : 'Returning cards to normal!'
 
-  const colors = ['#e53935', '#fbc02d', '#43a047', '#1e88e5', '#9c64a6', '#48c9b0', '#00897b', '#1a237e']
+  const colors = ['#f8bbd0', '#d99a3e', '#43a047', '#1e88e5', '#9c64a6', '#48c9b0', '#00897b', '#1a237e']
   for (let i = 0; i < 30; i++) {
     later(() => {
       const color = colors[Math.floor(Math.random() * colors.length)]
