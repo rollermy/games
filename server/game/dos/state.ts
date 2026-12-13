@@ -59,6 +59,7 @@ export function getSanitizedState(state: DosGameState, playerIndex: number): Cli
     numPlayers: state.numPlayers,
     currentPlayer: state.currentPlayer,
     myIndex: playerIndex,
+    direction: state.direction === -1 ? -1 : 1,
     winner: state.winner,
     isFlipped: state.isFlipped,
     pendingDraw: state.pendingDraw,

@@ -15,6 +15,7 @@ const emit = defineEmits<{
 const isWild = computed(() => props.card.color === 'wild')
 const isWhite = computed(() => props.card.color === 'white')
 const isFairyGobble = computed(() => props.card.value === 'Fairy Gobble')
+const isReverse = computed(() => props.card.value === 'Reverse')
 const isHalfCard = computed(() => props.card.value === 'Half it up!')
 const isWaffle = computed(() => props.card.value === 'Waffle Exchange')
 const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.card.color !== '')
@@ -32,6 +33,7 @@ const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.c
   >
     <template v-if="!faceDown">
       <span v-if="isFairyGobble" class="card-fairy-gobble-text">Fairy Gobble</span>
+      <span v-else-if="isReverse" class="card-reverse-text"><span class="card-reverse-arrows">⇄</span>Reverse</span>
       <span v-else-if="isHalfCard" class="card-half-text">Half it up!</span>
       <template v-else-if="isWaffle">
         <svg class="waffle-iron" viewBox="0 0 76 84" aria-hidden="true">
