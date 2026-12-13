@@ -5,6 +5,7 @@ type AnimationEvent =
   | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
+  | { kind: 'waffleExchange'; playerIndex: number }
   | { kind: 'victory'; winnerIndex: number; winnerName: string }
   | { kind: 'announcement'; text: string; playerIndex: number }
   | { kind: 'cardsDrawn'; playerIndex: number; count: number }
@@ -76,7 +77,7 @@ const PRESENT_COLORS = [
 ]
 const presentColor = ref(PRESENT_COLORS[0])
 
-const GLITTER_COLORS = ['gold', 'silver', '#e53935', '#fbc02d', '#43a047', '#1e88e5']
+const GLITTER_COLORS = ['gold', 'silver', '#f8bbd0', '#d99a3e', '#43a047', '#1e88e5']
 const TRAIL_COLORS = ['gold', '#fff', '#ffd600', '#ff4081', '#e040fb', '#40c4ff']
 
 let animTimer: ReturnType<typeof setTimeout> | null = null
@@ -110,6 +111,7 @@ function processNext() {
     case 'fairyGobble': playFairyGobbleAnimation(next.thiefIndex, next.victimIndex, next.stolenCardIndex); break
     case 'flip': playFlipAnimation(next.isNowFlipped); break
     case 'halfItUp': playHalfItUpAnimation(next.removedCards); break
+    case 'waffleExchange': scheduleNext(2600); break
     case 'victory': playVictoryAnimation(); break
     case 'announcement': playAnnouncement(next.text, next.playerIndex); scheduleNext(2000); break
     case 'cardsDrawn': scheduleNext(1000); break
@@ -366,7 +368,7 @@ function playFlipAnimation(isNowFlipped: boolean) {
   flipLights.value = []
   flipSubtitleText.value = isNowFlipped ? 'Transforming all cards!' : 'Returning cards to normal!'
 
-  const colors = ['#e53935', '#fbc02d', '#43a047', '#1e88e5', '#9c64a6', '#48c9b0', '#00897b', '#1a237e']
+  const colors = ['#f8bbd0', '#d99a3e', '#43a047', '#1e88e5', '#9c64a6', '#48c9b0', '#00897b', '#1a237e']
   for (let i = 0; i < 30; i++) {
     later(() => {
       const color = colors[Math.floor(Math.random() * colors.length)]
@@ -822,6 +824,22 @@ defineExpose({ processNext })
       :style="{ left: dot.left, top: dot.top, width: dot.size + 'px', height: dot.size + 'px', background: dot.color }"
     />
   </div>
+
+  <!-- ═══ WAFFLE EXCHANGE ═══ -->
+  <template v-if="currentAnim?.kind === 'waffleExchange'">
+    <div class="dos-waffle-banner">
+      <GamesDosCard :card="{ color: 'white', value: 'Waffle Exchange' }" />
+      WAFFLE EXCHANGE!
+    </div>
+    <p class="dos-waffle-subtitle">
+      <template v-if="opponents.length === 1">
+        {{ playerNames[currentAnim.playerIndex] }} swapped hands!
+      </template>
+      <template v-else>
+        {{ playerNames[currentAnim.playerIndex] }} made everyone pass their hand to the left!
+      </template>
+    </p>
+  </template>
 
   <!-- ═══ VICTORY ANIMATION ═══ -->
   <div v-if="currentAnim?.kind === 'victory'" class="dos-victory-overlay">

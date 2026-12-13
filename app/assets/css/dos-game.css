@@ -31,32 +31,37 @@
 
 /* Card colors */
 .dos-card.red {
-  background-color: #e53935;
+  /* Baby pink (the "red" suit in normal mode) */
+  background-color: #f8bbd0;
+  color: #5a1f3a;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.6);
   background-image:
-    radial-gradient(circle at 70% 25%, #ffcdd2 0%, transparent 30%),
-    radial-gradient(circle at 25% 25%, #ffcdd2 0%, transparent 20%),
-    radial-gradient(circle at 50% 40%, #ff8a80 0%, transparent 35%),
-    radial-gradient(circle at 80% 60%, #ff5252 0%, transparent 25%),
-    radial-gradient(circle at 20% 60%, #ff5252 0%, transparent 25%),
-    radial-gradient(circle at 50% 80%, #d50000 0%, transparent 35%),
-    linear-gradient(135deg, #b71c1c 0%, #e53935 40%, #ef5350 60%, #ff8a80 100%);
-  box-shadow: 0 2px 10px rgba(183, 28, 28, 0.4);
-  border-image: linear-gradient(135deg, #ffcdd2, #e53935, #b71c1c) 1;
+    radial-gradient(circle at 70% 25%, #fff0f5 0%, transparent 30%),
+    radial-gradient(circle at 25% 25%, #fff0f5 0%, transparent 20%),
+    radial-gradient(circle at 50% 40%, #fce4ec 0%, transparent 35%),
+    radial-gradient(circle at 80% 60%, #f8a5c2 0%, transparent 25%),
+    radial-gradient(circle at 20% 60%, #f8a5c2 0%, transparent 25%),
+    radial-gradient(circle at 50% 80%, #f48fb1 0%, transparent 35%),
+    linear-gradient(135deg, #f48fb1 0%, #f8bbd0 40%, #fcd5e2 60%, #fff0f5 100%);
+  box-shadow: 0 2px 10px rgba(240, 98, 146, 0.35);
+  border-image: linear-gradient(135deg, #fff0f5, #f8bbd0, #f48fb1) 1;
 }
 
 .dos-card.yellow {
-  background-color: #fbc02d;
-  color: #222;
+  /* Waffle (the "yellow" suit in normal mode): golden batter with a grid of
+     raised ridges and toasted square pockets */
+  background-color: #d99a3e;
+  color: #3b2206;
+  text-shadow: 0 1px 1px rgba(255,236,190,0.7);
   background-image:
-    radial-gradient(circle at 70% 25%, #fff9c4 0%, transparent 30%),
-    radial-gradient(circle at 25% 25%, #fff9c4 0%, transparent 20%),
-    radial-gradient(circle at 50% 40%, #ffee58 0%, transparent 35%),
-    radial-gradient(circle at 80% 60%, #ffd600 0%, transparent 25%),
-    radial-gradient(circle at 20% 60%, #ffd600 0%, transparent 25%),
-    radial-gradient(circle at 50% 80%, #ff6f00 0%, transparent 35%),
-    linear-gradient(135deg, #ff8f00 0%, #fbc02d 40%, #ffeb3b 60%, #fff9c4 100%);
-  box-shadow: 0 2px 10px rgba(255, 143, 0, 0.4);
-  border-image: linear-gradient(135deg, #fff9c4, #fbc02d, #ff8f00) 1;
+    linear-gradient(90deg, #f3c877 0 3px, transparent 3px),
+    linear-gradient(0deg, #f3c877 0 3px, transparent 3px),
+    radial-gradient(circle at 60% 60%, #a8641c 0%, #c4802c 55%, #d99a3e 100%),
+    linear-gradient(135deg, #b8742a 0%, #d99a3e 45%, #e8b25a 100%);
+  background-size: 14px 14px, 14px 14px, 14px 14px, 100% 100%;
+  background-position: 1px 1px, 1px 1px, 1px 1px, 0 0;
+  box-shadow: 0 2px 10px rgba(140, 80, 20, 0.45);
+  border-image: linear-gradient(135deg, #f6d48e, #d99a3e, #9a5a18) 1;
 }
 
 .dos-card.green {
@@ -162,7 +167,7 @@
 }
 
 .dos-card.wild {
-  background: linear-gradient(135deg, #e53935 25%, #fbc02d 50%, #43a047 75%, #1e88e5 100%);
+  background: linear-gradient(135deg, #f8bbd0 25%, #d99a3e 50%, #43a047 75%, #1e88e5 100%);
   color: #222;
   position: relative;
   overflow: hidden;
@@ -177,7 +182,6 @@
 
 /* Butterfly wing vein patterns */
 .dos-card.red::before,
-.dos-card.yellow::before,
 .dos-card.green::before,
 .dos-card.blue::before,
 .dos-card.lavender::before,
@@ -200,7 +204,6 @@
 }
 
 .dos-card.red::after,
-.dos-card.yellow::after,
 .dos-card.green::after,
 .dos-card.blue::after,
 .dos-card.lavender::after,
@@ -221,6 +224,31 @@
     radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.2) 1px, transparent 2px);
   background-size: 16px 16px, 16px 16px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-position: center;
+  pointer-events: none;
+}
+
+/* Waffle depth: shadow under each ridge, plus a buttery highlight */
+.dos-card.yellow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(90deg, transparent 4px, rgba(90,45,5,0.28) 4px 6px, transparent 6px),
+    linear-gradient(0deg, transparent 4px, rgba(90,45,5,0.28) 4px 6px, transparent 6px);
+  background-size: 14px 14px, 14px 14px;
+  background-position: 1px 1px, 1px -2px;
+  pointer-events: none;
+}
+
+.dos-card.yellow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(ellipse 22px 14px at 50% 46%, rgba(255,246,200,0.75) 0%, rgba(255,230,150,0.35) 60%, transparent 100%),
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.25) 0%, transparent 45%);
   pointer-events: none;
 }
 
@@ -300,6 +328,90 @@
 .card-reverse-arrows {
   font-size: 2em;
   line-height: 1em;
+}
+
+/* Waffle Exchange card: a waffle iron on a warm batter background */
+.dos-card.white.waffle-exchange {
+  background-color: #fbe3b4;
+  background-image:
+    radial-gradient(circle at 30% 20%, #fff5dc 0%, transparent 40%),
+    radial-gradient(circle at 75% 85%, #f2c47a 0%, transparent 45%),
+    linear-gradient(160deg, #fff1d0 0%, #fbe3b4 55%, #f0c27a 100%);
+  border-color: #8a5a2b;
+  justify-content: space-evenly;
+  padding: 4px 2px;
+}
+
+.waffle-iron {
+  width: 64px;
+  height: 71px;
+  position: relative;
+  z-index: 4;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.waffle-steam path {
+  opacity: 0.75;
+  animation: waffleSteam 2.4s ease-in-out infinite;
+}
+.waffle-steam path:last-child { animation-delay: 1.2s; }
+
+@keyframes waffleSteam {
+  0%, 100% { opacity: 0; transform: translateY(3px); }
+  50% { opacity: 0.8; transform: translateY(-2px); }
+}
+
+.card-waffle-text {
+  font-size: 0.5em;
+  line-height: 1.05em;
+  text-align: center;
+  color: #6b3a12;
+  text-shadow: none;
+  position: relative;
+  z-index: 5;
+}
+
+/* Waffle Exchange banner */
+.dos-waffle-banner {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 3.4em;
+  font-weight: bold;
+  color: #fff3d6;
+  text-shadow: 0 0 16px #b8711c, 0 0 32px #e0a03a, 0 2px 4px rgba(0,0,0,0.6);
+  white-space: nowrap;
+  z-index: 1200;
+  pointer-events: none;
+  animation: halfBannerInFixed 0.5s ease-out;
+}
+
+.dos-waffle-banner .dos-card {
+  font-size: 0.4em;
+  white-space: normal;
+  animation: waffleSpin 1.6s ease-in-out infinite;
+}
+
+@keyframes waffleSpin {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+.dos-waffle-subtitle {
+  position: fixed;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.3em;
+  text-align: center;
+  z-index: 1201;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(0,0,0,0.8);
 }
 
 /* Wild card effects */
@@ -401,8 +513,8 @@
 .dos-butterfly.top-right { top: 12px; right: 10px; }
 .dos-butterfly.bottom { bottom: 12px; left: 25px; }
 
-.dos-butterfly.red { color: #e53935; }
-.dos-butterfly.yellow { color: #fbc02d; }
+.dos-butterfly.red { color: #ec6f9b; }
+.dos-butterfly.yellow { color: #8a4f12; }
 .dos-butterfly.green { color: #43a047; }
 .dos-butterfly.blue { color: #1e88e5; }
 .dos-butterfly.lavender { color: #9c64a6; }
@@ -566,8 +678,16 @@
   box-shadow: 0 0 15px currentColor;
 }
 
-.dos-color-btn.red { background: #e53935; color: #fff; }
-.dos-color-btn.yellow { background: #fbc02d; color: #222; }
+.dos-color-btn.red { background: #f8bbd0; color: #5a1f3a; }
+.dos-color-btn.yellow {
+  background-color: #d99a3e;
+  background-image:
+    linear-gradient(90deg, #f3c877 0 3px, transparent 3px),
+    linear-gradient(0deg, #f3c877 0 3px, transparent 3px);
+  background-size: 12px 12px;
+  color: #3b2206;
+  text-shadow: 0 1px 1px rgba(255,236,190,0.8);
+}
 .dos-color-btn.green { background: #43a047; color: #fff; }
 .dos-color-btn.blue { background: #1e88e5; color: #fff; }
 .dos-color-btn.lavender { background: #9c64a6; color: #fff; }
@@ -592,11 +712,11 @@
 }
 
 @keyframes colorCycle {
-  0% { color: #e53935; }
-  25% { color: #fbc02d; }
+  0% { color: #f48fb1; }
+  25% { color: #d99a3e; }
   50% { color: #43a047; }
   75% { color: #1e88e5; }
-  100% { color: #e53935; }
+  100% { color: #f48fb1; }
 }
 
 @keyframes fall {

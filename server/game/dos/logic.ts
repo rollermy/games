@@ -42,6 +42,11 @@ export function createDeck(numPlayers = 2): Card[] {
     deck.push({ color: 'white', value: 'Half it up!' })
   }
 
+  // 3 Waffle Exchange (white)
+  for (let i = 0; i < 3; i++) {
+    deck.push({ color: 'white', value: 'Waffle Exchange' })
+  }
+
   // 5 Reverse, only with more than 2 players: one per color plus one extra in a random color
   if (numPlayers > 2) {
     for (const color of COLORS) deck.push({ color, value: 'Reverse' })
@@ -74,14 +79,14 @@ export function initFlipMaps(): FlipMaps {
     '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
     '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
     'Skip': 'Skip', 'Reverse': 'Reverse', 'Gift': 'Gift', 'Fairy Gobble': 'Fairy Gobble',
-    'Wild': 'Wild', 'Wild+4': 'Wild+4', 'Half it up!': 'Half it up!', 'Flip': 'Flip'
+    'Wild': 'Wild', 'Wild+4': 'Wild+4', 'Half it up!': 'Half it up!', 'Flip': 'Flip', 'Waffle Exchange': 'Waffle Exchange'
   }
   const reverseValueMap: Record<string, string> = {
     '+5': '+2', '+20': '+10', '+25': '+30',
     '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
     '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
     'Skip': 'Skip', 'Reverse': 'Reverse', 'Gift': 'Gift', 'Fairy Gobble': 'Fairy Gobble',
-    'Wild': 'Wild', 'Wild+4': 'Wild+4', 'Half it up!': 'Half it up!', 'Flip': 'Flip'
+    'Wild': 'Wild', 'Wild+4': 'Wild+4', 'Half it up!': 'Half it up!', 'Flip': 'Flip', 'Waffle Exchange': 'Waffle Exchange'
   }
 
   return { colorMap, reverseColorMap, valueMap, reverseValueMap }
@@ -154,7 +159,8 @@ export function sortHands(state: DosGameState): void {
     'Flip': 7,
     'Gift': 8,
     'Fairy Gobble': 9,
-    'Half it up!': 10
+    'Half it up!': 10,
+    'Waffle Exchange': 11
   }
 
   const sortCards = (a: Card, b: Card) => {
@@ -267,6 +273,17 @@ function nextPlayer(state: DosGameState): void {
   // Games saved before Reverse existed have no direction; treat them as forward
   const step = state.direction === -1 ? -1 : 1
   state.currentPlayer = (state.currentPlayer + step + state.numPlayers) % state.numPlayers
+}
+
+// "Left" is the next seat in fixed seating order (index + 1), regardless of
+// turn direction. With 2 players this is a straight swap.
+export function passHandsLeft(state: DosGameState): void {
+  const n = state.numPlayers
+  const old = state.hands
+  const next: Card[][] = Array.from({ length: n }, () => [])
+  for (let p = 0; p < n; p++) next[(p + 1) % n] = old[p]
+  state.hands = next
+  sortHands(state)
 }
 
 function drawCardFromDeck(state: DosGameState, playerIndex: number): Card | null {
@@ -405,6 +422,15 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
     if (card === state.justDrawnCard) {
       state.justDrawnCard = null
       state.justDrawnPlayerIndex = null
+    }
+    nextPlayer(state)
+  }
+  // Handle Waffle Exchange — every hand moves one seat to the left
+  else if (card.value === 'Waffle Exchange') {
+    // Playing it as your last card wins outright; no exchange
+    if (state.hands[playerIndex].length > 0) {
+      passHandsLeft(state)
+      events.push({ kind: 'waffleExchange', playerIndex })
     }
     nextPlayer(state)
   }

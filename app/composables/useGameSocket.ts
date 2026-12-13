@@ -6,6 +6,7 @@ type AnimationEvent =
   | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
+  | { kind: 'waffleExchange'; playerIndex: number }
   | { kind: 'victory'; winnerIndex: number; winnerName: string }
   | { kind: 'announcement'; text: string; playerIndex: number }
   | { kind: 'cardsDrawn'; playerIndex: number; count: number }

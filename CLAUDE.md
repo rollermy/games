@@ -41,7 +41,7 @@ This project extends [nuxt-base](https://github.com/corsacca/nuxt-base) which pr
 
 ## Game: DOS
 
-2-player Uno variant with real-time WebSocket multiplayer. Flow: host creates room → gets 6-char code → guest joins with code. Players are identified as index 0 (host) or 1 (guest). 60-second grace period on disconnect before cleanup. Special cards include Gift, Fairy Gobble, Flip (transforms card colors/values), Wild+4, Skip.
+2-player Uno variant with real-time WebSocket multiplayer. Flow: host creates room → gets 6-char code → guest joins with code. Players are identified as index 0 (host) or 1 (guest). 60-second grace period on disconnect before cleanup. Special cards include Gift, Fairy Gobble, Flip (transforms card colors/values), Wild+4, Skip, Waffle Exchange (3 in the deck; every hand passes one seat "left", i.e. to index + 1 in fixed seat order, so 2 players swap).
 
 ## Quacks Scoreboard
 
