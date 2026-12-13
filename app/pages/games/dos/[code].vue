@@ -55,6 +55,8 @@ provide('doomedMyIndices', doomedMyIndices)
 provide('hiddenMyIndices', hiddenMyIndices)
 provide('doomedOpponentMap', doomedOpponentMap)
 provide('hiddenOpponentMap', hiddenOpponentMap)
+// Cards that draw the current side's suits (Half it up! fairies) read the flip state
+provide('dosFlipped', computed(() => gameState.value?.isFlipped ?? false))
 
 // Fetch room info first
 onMounted(async () => {
