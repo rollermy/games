@@ -69,26 +69,34 @@
 
 .dos-card.green {
   /* Leaves (the green suit in normal mode): overlapping leaves */
-  background-color: #2e7d32;
+  background-color: #c8e6c9;
+  color: #1b3d1c;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.6);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E %3Cg transform='translate(6 12) rotate(-35)'%3E%3Cpath d='M0 9 Q7 0 0 -9 Q-7 0 0 9 Z' fill='%234caf50' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 8 L0 -8 M0 -1 L3 -4 M0 -1 L-3 -4 M0 4 L3 1 M0 4 L-3 1' stroke='%23a5d6a7' stroke-width='.5' fill='none'/%3E%3C/g%3E %3Cg transform='translate(17 6) rotate(40)'%3E%3Cpath d='M0 7 Q5.5 0 0 -7 Q-5.5 0 0 7 Z' fill='%2381c784' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 6 L0 -6 M0 -1 L2.4 -3.4 M0 -1 L-2.4 -3.4 M0 3 L2.4 .6 M0 3 L-2.4 .6' stroke='%23e8f5e9' stroke-width='.45' fill='none'/%3E%3C/g%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E %3Cg transform='translate(6 12) rotate(-35)'%3E%3Cpath d='M0 9 Q7 0 0 -9 Q-7 0 0 9 Z' fill='%234caf50' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 8 L0 -8 M0 -1 L3 -4 M0 -1 L-3 -4 M0 4 L3 1 M0 4 L-3 1' stroke='%23a5d6a7' stroke-width='.5' fill='none'/%3E%3C/g%3E %3Cg transform='translate(17 6) rotate(40)'%3E%3Cpath d='M0 7 Q5.5 0 0 -7 Q-5.5 0 0 7 Z' fill='%2381c784' stroke='%231b5e20' stroke-width='.6'/%3E%3Cpath d='M0 6 L0 -6 M0 -1 L2.4 -3.4 M0 -1 L-2.4 -3.4 M0 3 L2.4 .6 M0 3 L-2.4 .6' stroke='%23e8f5e9' stroke-width='.45' fill='none'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+    linear-gradient(135deg, #a5d6a7 0%, #c8e6c9 50%, #e8f5e9 100%);
   background-size: 22px 22px, 22px 22px, 100% 100%;
   background-position: 0 0, 11px 11px, 0 0;
-  box-shadow: 0 2px 10px rgba(27, 94, 32, 0.45);
-  border-image: linear-gradient(135deg, #c8e6c9, #43a047, #1b5e20) 1;
+  box-shadow: 0 2px 10px rgba(67, 160, 71, 0.35);
+  border-image: linear-gradient(135deg, #e8f5e9, #a5d6a7, #43a047) 1;
 }
 
 .dos-card.blue {
-  /* Blueberries (the blue suit in normal mode): a pile of dusty berries */
-  background-color: #1e3a9e;
+  /* Baby blue (the blue suit in normal mode) scattered with blueberries */
+  background-color: #bbdefb;
+  color: #0d2a5a;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.6);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12' viewBox='0 0 14 12'%3E %3Cdefs%3E%3CradialGradient id='b' cx='35%' cy='32%' r='75%'%3E%3Cstop offset='0' stop-color='%239fb4ff'/%3E%3Cstop offset='.4' stop-color='%234a64d8'/%3E%3Cstop offset='1' stop-color='%231c2a85'/%3E%3C/radialGradient%3E %3Cg id='c'%3E%3Cpath d='M0 -1.2 L.4 -.4 L1.2 -.4 L.6 .2 L.8 1 L0 .5 L-.8 1 L-.6 .2 L-1.2 -.4 L-.4 -.4 Z' fill='%230d1442'/%3E%3C/g%3E%3C/defs%3E %3Cg fill='url(%23b)' stroke='%239fa8da' stroke-width='.4'%3E %3Ccircle cx='0' cy='0' r='3.8'/%3E%3Ccircle cx='14' cy='0' r='3.8'/%3E%3Ccircle cx='7' cy='6' r='3.8'/%3E%3Ccircle cx='0' cy='12' r='3.8'/%3E%3Ccircle cx='14' cy='12' r='3.8'/%3E%3C/g%3E %3Cuse href='%23c' x='7.6' y='6.4'/%3E%3Cuse href='%23c' x='.6' y='12.4'/%3E%3Cuse href='%23c' x='14.6' y='12.4'/%3E%3Cuse href='%23c' x='.6' y='.4'/%3E%3Cuse href='%23c' x='14.6' y='.4'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #283593 0%, #1e3a9e 50%, #1565c0 100%);
-  background-size: 14px 12px, 100% 100%;
-  box-shadow: 0 2px 10px rgba(13, 71, 161, 0.45);
-  border-image: linear-gradient(135deg, #e3f2fd, #3f51b5, #1a237e) 1;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='40' viewBox='0 0 38 40'%3E %3Cdefs%3E%3CradialGradient id='b' cx='35%' cy='32%' r='75%'%3E%3Cstop offset='0' stop-color='%238fa4f0'/%3E%3Cstop offset='.45' stop-color='%233f51b5'/%3E%3Cstop offset='1' stop-color='%231a237e'/%3E%3C/radialGradient%3E%3C/defs%3E %3Cpath d='M12 4.5 Q15 1.5 18 3 Q15 5 12 4.5 Z' fill='%2366bb6a' stroke='%231b5e20' stroke-width='.3'/%3E %3Cg transform='translate(9 9)'%3E%3Ccircle r='4.6' fill='url(%23b)' stroke='%23283593' stroke-width='.35'/%3E %3Cellipse cx='-1.61' cy='-1.84' rx='1.61' ry='1.01' fill='%23fff' fill-opacity='.45'/%3E %3Cpath transform='translate(0.69 0.55) scale(1.21)' d='M0 -1.2 L.4 -.4 L1.2 -.4 L.6 .2 L.8 1 L0 .5 L-.8 1 L-.6 .2 L-1.2 -.4 L-.4 -.4 Z' fill='%230d1442'/%3E%3C/g%3E%3Cg transform='translate(27 17)'%3E%3Ccircle r='2.8' fill='url(%23b)' stroke='%23283593' stroke-width='.35'/%3E %3Cellipse cx='-0.98' cy='-1.12' rx='0.98' ry='0.62' fill='%23fff' fill-opacity='.45'/%3E %3Cpath transform='translate(0.42 0.34) scale(0.74)' d='M0 -1.2 L.4 -.4 L1.2 -.4 L.6 .2 L.8 1 L0 .5 L-.8 1 L-.6 .2 L-1.2 -.4 L-.4 -.4 Z' fill='%230d1442'/%3E%3C/g%3E%3Cg transform='translate(12 30)'%3E%3Ccircle r='3.6' fill='url(%23b)' stroke='%23283593' stroke-width='.35'/%3E %3Cellipse cx='-1.26' cy='-1.44' rx='1.26' ry='0.79' fill='%23fff' fill-opacity='.45'/%3E %3Cpath transform='translate(0.54 0.43) scale(0.95)' d='M0 -1.2 L.4 -.4 L1.2 -.4 L.6 .2 L.8 1 L0 .5 L-.8 1 L-.6 .2 L-1.2 -.4 L-.4 -.4 Z' fill='%230d1442'/%3E%3C/g%3E%3Cg transform='translate(31 34)'%3E%3Ccircle r='2.3' fill='url(%23b)' stroke='%23283593' stroke-width='.35'/%3E %3Cellipse cx='-0.80' cy='-0.92' rx='0.80' ry='0.51' fill='%23fff' fill-opacity='.45'/%3E %3Cpath transform='translate(0.34 0.28) scale(0.61)' d='M0 -1.2 L.4 -.4 L1.2 -.4 L.6 .2 L.8 1 L0 .5 L-.8 1 L-.6 .2 L-1.2 -.4 L-.4 -.4 Z' fill='%230d1442'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 70% 25%, #f0f8ff 0%, transparent 30%),
+    radial-gradient(circle at 25% 25%, #f0f8ff 0%, transparent 20%),
+    radial-gradient(circle at 50% 80%, #90caf9 0%, transparent 35%),
+    linear-gradient(135deg, #90caf9 0%, #bbdefb 40%, #d6ebfd 60%, #f0f8ff 100%);
+  background-size: 38px 40px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 2px 0, 0 0, 0 0, 0 0, 0 0;
+  box-shadow: 0 2px 10px rgba(66, 165, 245, 0.4);
+  border-image: linear-gradient(135deg, #f0f8ff, #bbdefb, #64b5f6) 1;
 }
 
 /* Flipped card colors */
