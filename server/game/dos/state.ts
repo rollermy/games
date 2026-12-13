@@ -100,9 +100,16 @@ export function saveGameToDb(code: string) {
 
 export function loadGameFromDb(code: string) {
   if (activeGames.has(code)) return activeGames.get(code)
-  return sql`SELECT game_state FROM game_rooms WHERE code = ${code} AND status = 'playing' AND game_state IS NOT NULL`.then((rows: any[]) => {
+  // Finished games are loaded too, so a refresh on the game-over screen
+  // still shows the result and lets the host start a new round.
+  return sql`SELECT game_state FROM game_rooms WHERE code = ${code} AND status IN ('playing', 'finished') AND game_state IS NOT NULL`.then((rows: any[]) => {
     if (rows.length === 0 || !rows[0].game_state) return undefined
-    const state = deserializeState(rows[0].game_state)
+    // Another connection may have loaded it while this query ran: keep one shared copy
+    if (activeGames.has(code)) return activeGames.get(code)
+    // saveGameToDb stores the state as a JSON-encoded string inside the jsonb
+    // column, so it comes back as a string: parse it before use
+    const raw = rows[0].game_state
+    const state = deserializeState(typeof raw === 'string' ? JSON.parse(raw) : raw)
     activeGames.set(code, state)
     return state
   })

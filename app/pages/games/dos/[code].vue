@@ -7,7 +7,7 @@ definePageMeta({
 })
 
 const route = useRoute()
-const { user, isLoggedIn } = useAuth()
+const { user, isLoggedIn, checkAuth } = useAuth()
 const code = computed(() => (route.params.code as string).toUpperCase())
 
 const {
@@ -58,19 +58,39 @@ provide('hiddenOpponentMap', hiddenOpponentMap)
 // Cards that draw the current side's suits (Half it up! fairies) read the flip state
 provide('dosFlipped', computed(() => gameState.value?.isFlipped ?? false))
 
+// The guest's seat in this room is remembered by name in localStorage, so a
+// refresh, a new tab or a browser restart puts them back in the same seat.
+const guestSeatKey = computed(() => `dos-guest-${code.value}`)
+
+function loadSavedGuestName(): string | null {
+  try {
+    return localStorage.getItem(guestSeatKey.value) || sessionStorage.getItem(guestSeatKey.value)
+  } catch {
+    return null
+  }
+}
+
 // Fetch room info first
 onMounted(async () => {
   try {
     const data = await $fetch(`/api/games/rooms/${code.value}`)
     roomData.value = { hostName: data.hostName, hostUserId: data.hostUserId, status: data.status }
 
+    // The auth cookie is httpOnly, so the auth plugin can't see it and only
+    // knows the user if this tab cached them. Ask the server before deciding
+    // that this player isn't the host.
+    if (!isLoggedIn.value) {
+      await checkAuth()
+    }
+
     // Determine role: if logged in AND you are the room host, connect as host.
     if (isLoggedIn.value && user.value?.id === data.hostUserId) {
       role.value = 'host'
       connect(code.value, 'host')
       joined.value = true
-    } else if (data.status === 'playing') {
-      const savedName = sessionStorage.getItem(`dos-guest-${code.value}`)
+    } else {
+      // Rejoin a lobby, a game in progress or a finished game with the saved seat
+      const savedName = loadSavedGuestName()
       if (savedName) {
         guestName.value = savedName
         role.value = 'guest'
@@ -90,7 +110,7 @@ function joinAsGuest() {
   role.value = 'guest'
   connect(code.value, 'guest', guestName.value.trim())
   joined.value = true
-  sessionStorage.setItem(`dos-guest-${code.value}`, guestName.value.trim())
+  localStorage.setItem(guestSeatKey.value, guestName.value.trim())
   localStorage.setItem('dos-player-name', guestName.value.trim())
 }
 

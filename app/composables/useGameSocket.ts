@@ -105,9 +105,11 @@ export function useGameSocket() {
       }
     }
 
-    ws.onclose = () => {
+    ws.onclose = (event) => {
       connected.value = false
-      if (!deliberateClose && lastConnectArgs) {
+      // 4000-4999 are the server refusing this seat (room gone, not host, game in progress): retrying won't help
+      const refused = event.code >= 4000 && event.code < 5000
+      if (!deliberateClose && !refused && lastConnectArgs) {
         reconnectTimer = setTimeout(() => {
           if (lastConnectArgs) {
             connect(lastConnectArgs.code, lastConnectArgs.role, lastConnectArgs.guestName)
