@@ -301,7 +301,8 @@
   line-height: 1.1em;
   text-align: center;
   color: #7b1fa2;
-  text-shadow: 0 0 3px #fff, 0 0 6px #fff;
+  white-space: pre;
+  text-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.35), 0 0 3px #fff;
   background-color: rgba(255, 255, 255, 0.85);
   position: relative;
   z-index: 5;
