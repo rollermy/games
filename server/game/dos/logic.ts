@@ -3,7 +3,7 @@ import type { Card, DosGameState, FlipMaps, AnimationEvent } from './types'
 const COLORS = ['red', 'yellow', 'green', 'blue']
 const FLIPPED_COLORS = ['lavender', 'skyblue', 'teal', 'indigo']
 
-export function createDeck(): Card[] {
+export function createDeck(numPlayers = 2): Card[] {
   const deck: Card[] = []
 
   for (const color of COLORS) {
@@ -47,6 +47,12 @@ export function createDeck(): Card[] {
     deck.push({ color: 'white', value: 'Waffle Exchange' })
   }
 
+  // 5 Reverse, only with more than 2 players: one per color plus one extra in a random color
+  if (numPlayers > 2) {
+    for (const color of COLORS) deck.push({ color, value: 'Reverse' })
+    deck.push({ color: COLORS[Math.floor(Math.random() * COLORS.length)]!, value: 'Reverse' })
+  }
+
   return deck
 }
 
@@ -72,14 +78,14 @@ export function initFlipMaps(): FlipMaps {
     '+2': '+5', '+10': '+20', '+30': '+25',
     '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
     '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
-    'Skip': 'Skip', 'Gift': 'Gift', 'Fairy Gobble': 'Fairy Gobble',
+    'Skip': 'Skip', 'Reverse': 'Reverse', 'Gift': 'Gift', 'Fairy Gobble': 'Fairy Gobble',
     'Wild': 'Wild', 'Wild+4': 'Wild+4', 'Half it up!': 'Half it up!', 'Flip': 'Flip', 'Waffle Exchange': 'Waffle Exchange'
   }
   const reverseValueMap: Record<string, string> = {
     '+5': '+2', '+20': '+10', '+25': '+30',
     '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
     '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
-    'Skip': 'Skip', 'Gift': 'Gift', 'Fairy Gobble': 'Fairy Gobble',
+    'Skip': 'Skip', 'Reverse': 'Reverse', 'Gift': 'Gift', 'Fairy Gobble': 'Fairy Gobble',
     'Wild': 'Wild', 'Wild+4': 'Wild+4', 'Half it up!': 'Half it up!', 'Flip': 'Flip', 'Waffle Exchange': 'Waffle Exchange'
   }
 
@@ -146,6 +152,7 @@ export function sortHands(state: DosGameState): void {
   const specialOrder: Record<string, number> = {
     'Wild': 1, 'Wild+4': 2,
     'Skip': 3,
+    'Reverse': 3.5,
     '+2': 4, '+5': 4,
     '+10': 5, '+20': 5,
     '+30': 6, '+25': 6,
@@ -178,7 +185,7 @@ export function sortHands(state: DosGameState): void {
 export function createInitialState(roomCode: string, playerNames: string[]): DosGameState {
   const numPlayers = playerNames.length
   const flipMaps = initFlipMaps()
-  const deck = shuffle(createDeck())
+  const deck = shuffle(createDeck(numPlayers))
 
   const hands: Card[][] = []
   for (let p = 0; p < numPlayers; p++) {
@@ -206,6 +213,7 @@ export function createInitialState(roomCode: string, playerNames: string[]): Dos
     hands,
     numPlayers,
     currentPlayer: Math.floor(Math.random() * numPlayers),
+    direction: 1,
     winner: null,
     isFlipped: false,
     flipMaps,
@@ -262,7 +270,9 @@ export function canPlay(state: DosGameState, card: Card): boolean {
 function nextPlayer(state: DosGameState): void {
   state.justDrawnCard = null
   state.justDrawnPlayerIndex = null
-  state.currentPlayer = (state.currentPlayer + 1) % state.numPlayers
+  // Games saved before Reverse existed have no direction; treat them as forward
+  const step = state.direction === -1 ? -1 : 1
+  state.currentPlayer = (state.currentPlayer + step + state.numPlayers) % state.numPlayers
 }
 
 // "Left" is the next seat in fixed seating order (index + 1), regardless of
@@ -478,6 +488,12 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
     state.justDrawnPlayerIndex = null
     // Skip advances past the next player
     nextPlayer(state)
+    nextPlayer(state)
+  }
+  // Handle Reverse — flip turn order, then pass to the next player in the new direction
+  else if (card.value === 'Reverse') {
+    state.direction = state.direction === -1 ? 1 : -1
+    events.push({ kind: 'announcement', text: 'Reverse!', playerIndex })
     nextPlayer(state)
   }
   // Regular card
