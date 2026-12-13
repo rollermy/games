@@ -19,6 +19,7 @@ interface ClientGameState {
   numPlayers: number
   currentPlayer: number
   myIndex: number
+  direction?: 1 | -1
   winner: number | null
   isFlipped: boolean
   pendingDraw: number
@@ -116,6 +117,15 @@ const currentTurnName = computed(() => {
   return props.state.playerNames[props.state.currentPlayer] || ''
 })
 
+// Who plays after the current player; only shown with 3+ players, where turn order can be reversed
+const nextTurnName = computed(() => {
+  const n = props.state.numPlayers
+  if (n <= 2) return ''
+  const step = props.state.direction === -1 ? -1 : 1
+  const next = (props.state.currentPlayer + step + n) % n
+  return next === props.state.myIndex ? 'you' : (props.state.playerNames[next] || '')
+})
+
 const statusText = computed(() => {
   if (props.state.winner !== null) return ''
   const turnText = isMyTurn.value ? 'Your turn' : `${currentTurnName.value}'s turn`
@@ -201,6 +211,10 @@ function needsDarkText(color: string): boolean {
     <!-- Status bar -->
     <div class="dos-status-bar">
       <span>{{ statusText }}</span>
+      <span v-if="nextTurnName" class="dos-turn-order" :class="{ reversed: state.direction === -1 }">
+        <span class="dos-turn-order-arrow">{{ state.direction === -1 ? '↺' : '↻' }}</span>
+        Next: {{ nextTurnName }}
+      </span>
       <span v-if="state.isFlipped" style="color: gold; margin-left: 8px; text-shadow: 0 0 5px gold;">
         FLIPPED!
       </span>

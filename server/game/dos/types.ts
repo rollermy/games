@@ -17,6 +17,8 @@ export interface DosGameState {
   hands: Card[][]
   numPlayers: number
   currentPlayer: number
+  /** Turn order: 1 = forward, -1 = reversed by a Reverse card */
+  direction: 1 | -1
   winner: number | null
   isFlipped: boolean
   flipMaps: FlipMaps
@@ -41,6 +43,7 @@ export interface ClientGameState {
   numPlayers: number
   currentPlayer: number
   myIndex: number
+  direction: 1 | -1
   winner: number | null
   isFlipped: boolean
   pendingDraw: number
