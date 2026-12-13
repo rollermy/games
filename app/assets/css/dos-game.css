@@ -342,6 +342,29 @@
   animation: halfWaffleBob 2.4s ease-in-out infinite;
 }
 
+.suit-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.suit-bob {
+  animation: halfWaffleBob 2.6s ease-in-out infinite;
+}
+
+.suit-sway {
+  animation: suitSway 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes suitSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
 @keyframes halfFairyDance {
   0%, 100% { transform: translateY(0) rotate(-8deg); }
   25% { transform: translateY(-2.5px) rotate(0deg); }

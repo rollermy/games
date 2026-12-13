@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { DosFaceKind } from './DosFace.vue'
+
 const props = defineProps<{
   card: { color: string; value: string }
   playable?: boolean
@@ -18,7 +20,10 @@ const isFairyGobble = computed(() => props.card.value === 'Fairy Gobble')
 const isReverse = computed(() => props.card.value === 'Reverse')
 const isHalfCard = computed(() => props.card.value === 'Half it up!')
 const isWaffle = computed(() => props.card.value === 'Waffle Exchange')
-const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.card.color !== '')
+// Suits with their own decorations (berries, leaves, flipped-side fairies) skip the butterflies
+const SUIT_ART_COLORS = ['red', 'green', 'blue', 'lavender', 'skyblue', 'teal', 'indigo']
+const hasSuitArt = computed(() => SUIT_ART_COLORS.includes(props.card.color))
+const hasButterflies = computed(() => !isWild.value && !isWhite.value && props.card.color !== '' && !hasSuitArt.value)
 
 // Half it up! art: four dancing fairies, one per suit of the side in play.
 // The game page provides the flip state; without it (e.g. previews) show the normal side.
@@ -39,8 +44,7 @@ const HALF_FAIRIES = {
   ]
 }
 // Faces alternate between smiley and silly
-type HalfFace = 'smile' | 'tongue' | 'grin' | 'wonky'
-const FAIRY_SPOTS: { x: number; y: number; flip: boolean; face: HalfFace }[] = [
+const FAIRY_SPOTS: { x: number; y: number; flip: boolean; face: DosFaceKind }[] = [
   { x: 17, y: 27, flip: false, face: 'smile' },
   { x: 59, y: 27, flip: true, face: 'tongue' },
   { x: 59, y: 91, flip: true, face: 'grin' },
@@ -59,7 +63,7 @@ const halfLetters = computed(() => {
   let n = 0
   return [...'Half it up!'].map(ch => ({ ch, color: ch === ' ' ? undefined : colors[n++ % colors.length] }))
 })
-const HALF_WAFFLES: { x: number; y: number; r: number; face: HalfFace }[] = [
+const HALF_WAFFLES: { x: number; y: number; r: number; face: DosFaceKind }[] = [
   { x: 38, y: 12, r: 7, face: 'grin' },
   { x: 38, y: 105, r: 7, face: 'tongue' },
   { x: 7, y: 7, r: 4, face: 'wonky' },
@@ -101,103 +105,12 @@ const HALF_WAFFLES: { x: number; y: number; r: number; face: HalfFace }[] = [
                 <line :x1="-w.r * 0.94" :y1="w.r * 0.33" :x2="w.r * 0.94" :y2="w.r * 0.33" />
               </g>
               <ellipse :cx="-w.r * 0.3" :cy="-w.r * 0.35" :rx="w.r * 0.35" :ry="w.r * 0.2" fill="#fff3c4" opacity="0.6" />
-              <!-- Face -->
-              <g :transform="`translate(0 0) scale(${w.r / 3.2})`" stroke="#3b2206" stroke-width="0.35" stroke-linecap="round" fill="none">
-                <!-- eyes -->
-                <template v-if="w.face === 'wonky'">
-                  <circle cx="-1" cy="-0.6" r="0.55" fill="#fff" stroke-width="0.25" />
-                  <circle cx="-0.8" cy="-0.5" r="0.25" fill="#3b2206" stroke="none" />
-                  <circle cx="1.1" cy="-0.7" r="0.75" fill="#fff" stroke-width="0.25" />
-                  <circle cx="0.8" cy="-0.6" r="0.3" fill="#3b2206" stroke="none" />
-                </template>
-                <template v-else-if="w.face === 'tongue'">
-                  <path d="M-1.5 -0.8 L-0.6 -0.5 L-1.5 -0.2" />
-                  <path d="M1.5 -0.8 L0.6 -0.5 L1.5 -0.2" />
-                </template>
-                <template v-else-if="w.face === 'grin'">
-                  <path d="M-1.5 -0.4 Q-1 -1.1 -0.5 -0.4" />
-                  <path d="M0.5 -0.4 Q1 -1.1 1.5 -0.4" />
-                </template>
-                <template v-else>
-                  <circle cx="-1" cy="-0.6" r="0.35" fill="#3b2206" stroke="none" />
-                  <circle cx="1" cy="-0.6" r="0.35" fill="#3b2206" stroke="none" />
-                </template>
-                <!-- mouth -->
-                <template v-if="w.face === 'tongue'">
-                  <path d="M-1 0.5 Q0 1.3 1 0.5" />
-                  <path d="M-0.1 0.9 Q0.3 2.1 0.8 1.1 Z" fill="#ff6f91" stroke-width="0.2" />
-                </template>
-                <path v-else-if="w.face === 'grin'" d="M-1.2 0.3 Q0 1.9 1.2 0.3 Z" fill="#fff" stroke-width="0.3" />
-                <path v-else-if="w.face === 'wonky'" d="M-1 0.9 Q-0.5 0.4 0 0.9 Q0.5 1.4 1 0.7" />
-                <path v-else d="M-1.1 0.4 Q0 1.5 1.1 0.4" />
-                <!-- rosy cheeks -->
-                <circle cx="-1.8" cy="0.4" r="0.45" fill="#ff8fab" fill-opacity="0.55" stroke="none" />
-                <circle cx="1.8" cy="0.4" r="0.45" fill="#ff8fab" fill-opacity="0.55" stroke="none" />
-              </g>
+              <GamesDosFace :kind="w.face" :scale="w.r / 3.2" />
             </g>
           </g>
           <!-- Dancing fairies -->
           <g v-for="(f, i) in halfFairies" :key="`f${i}`" :transform="`translate(${f.x} ${f.y})${f.flip ? ' scale(-1 1)' : ''}`">
-            <g class="half-fairy" :style="{ animationDelay: `${i * -0.45}s` }">
-              <!-- Wings -->
-              <g class="half-fairy-wings" :style="{ animationDelay: `${i * -0.15}s` }">
-                <ellipse cx="-5" cy="-3" rx="5.5" ry="3.2" transform="rotate(-30 -5 -3)" fill="#ffffff" fill-opacity="0.75" :stroke="f.dress" stroke-width="0.6" />
-                <ellipse cx="5" cy="-3" rx="5.5" ry="3.2" transform="rotate(30 5 -3)" fill="#ffffff" fill-opacity="0.75" :stroke="f.dress" stroke-width="0.6" />
-                <ellipse cx="-3.5" cy="2" rx="3" ry="2" transform="rotate(25 -3.5 2)" fill="#ffffff" fill-opacity="0.6" :stroke="f.dress" stroke-width="0.5" />
-                <ellipse cx="3.5" cy="2" rx="3" ry="2" transform="rotate(-25 3.5 2)" fill="#ffffff" fill-opacity="0.6" :stroke="f.dress" stroke-width="0.5" />
-              </g>
-              <!-- Arms raised, one waving a wand -->
-              <g stroke="#f5c9a8" stroke-width="1.1" stroke-linecap="round" fill="none">
-                <path d="M-1 -3 Q-4 -6 -6 -10" />
-                <path d="M1 -3 Q4 -4 6.5 -7" />
-              </g>
-              <line x1="6.5" y1="-7" x2="9" y2="-11" :stroke="f.shade" stroke-width="0.6" />
-              <path d="M9 -13.2 L9.6 -11.6 L11.2 -11 L9.6 -10.4 L9 -8.8 L8.4 -10.4 L6.8 -11 L8.4 -11.6 Z" fill="#ffd54f" class="half-wand-star" />
-              <!-- Legs mid-step -->
-              <g stroke="#f5c9a8" stroke-width="1.1" stroke-linecap="round">
-                <line x1="-1.5" y1="6" x2="-3.5" y2="10" />
-                <line x1="1.5" y1="6" x2="4" y2="8.5" />
-              </g>
-              <!-- Twirling dress -->
-              <path d="M0 -4 L-6.5 6.5 Q0 8.5 6.5 6.5 Z" :fill="f.waffle ? `url(#${halfId}-grid)` : f.dress" :stroke="f.shade" stroke-width="0.6" stroke-linejoin="round" />
-              <!-- Head and hair -->
-              <circle cx="0" cy="-7" r="3" fill="#ffe0c8" />
-              <path d="M-3.2 -7 Q-3 -10.6 0 -10.4 Q3.2 -10.6 3.2 -7 Q1.8 -9 0 -8.6 Q-1.8 -9 -3.2 -7 Z" :fill="f.shade" />
-              <circle cx="0" cy="-10.6" r="1.1" :fill="f.dress" />
-              <!-- Face -->
-              <g :transform="`translate(0 -7) scale(1)`" stroke="#3b2206" stroke-width="0.35" stroke-linecap="round" fill="none">
-                <!-- eyes -->
-                <template v-if="f.face === 'wonky'">
-                  <circle cx="-1" cy="-0.6" r="0.55" fill="#fff" stroke-width="0.25" />
-                  <circle cx="-0.8" cy="-0.5" r="0.25" fill="#3b2206" stroke="none" />
-                  <circle cx="1.1" cy="-0.7" r="0.75" fill="#fff" stroke-width="0.25" />
-                  <circle cx="0.8" cy="-0.6" r="0.3" fill="#3b2206" stroke="none" />
-                </template>
-                <template v-else-if="f.face === 'tongue'">
-                  <path d="M-1.5 -0.8 L-0.6 -0.5 L-1.5 -0.2" />
-                  <path d="M1.5 -0.8 L0.6 -0.5 L1.5 -0.2" />
-                </template>
-                <template v-else-if="f.face === 'grin'">
-                  <path d="M-1.5 -0.4 Q-1 -1.1 -0.5 -0.4" />
-                  <path d="M0.5 -0.4 Q1 -1.1 1.5 -0.4" />
-                </template>
-                <template v-else>
-                  <circle cx="-1" cy="-0.6" r="0.35" fill="#3b2206" stroke="none" />
-                  <circle cx="1" cy="-0.6" r="0.35" fill="#3b2206" stroke="none" />
-                </template>
-                <!-- mouth -->
-                <template v-if="f.face === 'tongue'">
-                  <path d="M-1 0.5 Q0 1.3 1 0.5" />
-                  <path d="M-0.1 0.9 Q0.3 2.1 0.8 1.1 Z" fill="#ff6f91" stroke-width="0.2" />
-                </template>
-                <path v-else-if="f.face === 'grin'" d="M-1.2 0.3 Q0 1.9 1.2 0.3 Z" fill="#fff" stroke-width="0.3" />
-                <path v-else-if="f.face === 'wonky'" d="M-1 0.9 Q-0.5 0.4 0 0.9 Q0.5 1.4 1 0.7" />
-                <path v-else d="M-1.1 0.4 Q0 1.5 1.1 0.4" />
-                <!-- rosy cheeks -->
-                <circle cx="-1.8" cy="0.4" r="0.45" fill="#ff8fab" fill-opacity="0.55" stroke="none" />
-                <circle cx="1.8" cy="0.4" r="0.45" fill="#ff8fab" fill-opacity="0.55" stroke="none" />
-              </g>
-            </g>
+            <GamesDosFairy :dress="f.dress" :shade="f.shade" :face="f.face" :dress-fill="f.waffle ? `url(#${halfId}-grid)` : undefined" :delay="i * -0.45" />
           </g>
         </svg>
         <span class="card-half-text"><span v-for="(l, i) in halfLetters" :key="i" :style="{ color: l.color }">{{ l.ch }}</span></span>
@@ -250,6 +163,8 @@ const HALF_WAFFLES: { x: number; y: number; r: number; face: HalfFace }[] = [
         <div class="sparkle" style="top: 20%; left: 70%; animation-delay: 1.5s;" />
         <div class="sparkle" style="top: 45%; left: 60%; animation-delay: 2.5s;" />
       </template>
+
+      <GamesDosSuitArt v-if="hasSuitArt" :color="card.color" />
 
       <template v-if="hasButterflies">
         <div class="dos-butterfly top-left" :class="card.color" />
