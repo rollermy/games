@@ -33,7 +33,7 @@ export function useGameSocket() {
   const gameOver = ref<{ winner: number; winnerName: string } | null>(null)
   const lobbyPlayers = ref<{ index: number; name: string }[]>([])
 
-  // Defer state updates while a half-it-up animation is pending/playing
+  // Defer state updates while a half-it-up, fairy gobble or gift animation is pending/playing
   let deferredState: ClientGameState | null = null
   let deferringState = false
 
@@ -87,7 +87,7 @@ export function useGameSocket() {
           gameOver.value = null
           break
         case 'animation':
-          if (msg.event.kind === 'halfItUp' || msg.event.kind === 'fairyGobble') {
+          if (msg.event.kind === 'halfItUp' || msg.event.kind === 'fairyGobble' || msg.event.kind === 'giftPlayed') {
             deferringState = true
             deferredState = null
           }

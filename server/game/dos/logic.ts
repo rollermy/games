@@ -327,7 +327,19 @@ function checkWinner(state: DosGameState): AnimationEvent[] {
   return []
 }
 
-export function handlePlayCard(state: DosGameState, playerIndex: number, cardIndex: number): { events: AnimationEvent[], error?: string } {
+// The table with the played card on the discard pile but its effect not yet applied.
+// Clients show this while the effect's animation plays.
+function snapshotBeforeEffect(state: DosGameState): DosGameState {
+  return {
+    ...state,
+    hands: state.hands.map(hand => [...hand]),
+    choosingTarget: null,
+    justDrawnCard: null,
+    justDrawnPlayerIndex: null
+  }
+}
+
+export function handlePlayCard(state: DosGameState, playerIndex: number, cardIndex: number): { events: AnimationEvent[], beforeEffect?: DosGameState, error?: string } {
   if (state.winner !== null) return { events: [], error: 'Game is over' }
   if (state.currentPlayer !== playerIndex) return { events: [], error: 'Not your turn' }
   if (state.choosingTarget) return { events: [], error: 'Must choose a target first' }
@@ -337,6 +349,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
   if (!canPlay(state, card)) return { events: [], error: 'Cannot play this card' }
 
   const events: AnimationEvent[] = []
+  let beforeEffect: DosGameState | undefined
 
   // Reset drawn card state if playing a different card
   if (state.justDrawnCard && card !== state.justDrawnCard) {
@@ -376,6 +389,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
         ]
         randomGift = giftOptions[Math.floor(Math.random() * giftOptions.length)]
       }
+      beforeEffect = snapshotBeforeEffect(state)
       state.hands[opponentIndex].push(randomGift)
       sortHands(state)
       events.push({ kind: 'giftPlayed', recipientIndex: opponentIndex, giftCard: randomGift })
@@ -389,6 +403,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
     if (state.numPlayers === 2) {
       const opponentIndex = (playerIndex + 1) % 2
       if (state.hands[opponentIndex].length > 0) {
+        beforeEffect = snapshotBeforeEffect(state)
         const randomIdx = Math.floor(Math.random() * state.hands[opponentIndex].length)
         const stolenCard = state.hands[opponentIndex].splice(randomIdx, 1)[0]
         events.push({ kind: 'fairyGobble', thiefIndex: playerIndex, victimIndex: opponentIndex, stolenCard, stolenCardIndex: randomIdx })
@@ -406,6 +421,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
   }
   // Handle Half it up!
   else if (card.value === 'Half it up!') {
+    beforeEffect = snapshotBeforeEffect(state)
     const removedCards: Card[][] = []
     for (let p = 0; p < state.numPlayers; p++) {
       const count = Math.floor(state.hands[p].length / 2)
@@ -511,7 +527,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
   events.push(...checkAnnouncements(state))
   events.push(...checkWinner(state))
 
-  return { events }
+  return { events, beforeEffect }
 }
 
 export function handleDraw(state: DosGameState, playerIndex: number): { events: AnimationEvent[], error?: string } {
@@ -584,7 +600,7 @@ export function handleChooseColor(state: DosGameState, playerIndex: number, colo
   return { events }
 }
 
-export function handleChooseTarget(state: DosGameState, playerIndex: number, targetIndex: number): { events: AnimationEvent[], error?: string } {
+export function handleChooseTarget(state: DosGameState, playerIndex: number, targetIndex: number): { events: AnimationEvent[], beforeEffect?: DosGameState, error?: string } {
   if (!state.choosingTarget) return { events: [], error: 'Not choosing a target' }
   if (state.choosingTarget.playerIndex !== playerIndex) return { events: [], error: 'Not your turn to choose' }
   if (targetIndex === playerIndex) return { events: [], error: 'Cannot target yourself' }
@@ -592,6 +608,7 @@ export function handleChooseTarget(state: DosGameState, playerIndex: number, tar
 
   const events: AnimationEvent[] = []
   const { cardType } = state.choosingTarget
+  const beforeEffect = snapshotBeforeEffect(state)
 
   if (cardType === 'Gift') {
     const colorsToUse = state.isFlipped ? FLIPPED_COLORS : COLORS
@@ -623,5 +640,5 @@ export function handleChooseTarget(state: DosGameState, playerIndex: number, tar
   events.push(...checkAnnouncements(state))
   events.push(...checkWinner(state))
 
-  return { events }
+  return { events, beforeEffect }
 }

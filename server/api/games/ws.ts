@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 import type { Peer } from 'crossws'
-import type { ClientMessage, ServerMessage, AnimationEvent } from '../../game/dos/types'
+import type { ClientMessage, ServerMessage, AnimationEvent, DosGameState } from '../../game/dos/types'
 import { getGame, createGame, removeGame, getSanitizedState, saveGameToDb, loadGameFromDb } from '../../game/dos/state'
 import { handlePlayCard, handleDraw, handlePass, handleChooseColor, handleChooseTarget } from '../../game/dos/logic'
 
@@ -19,8 +19,7 @@ function send(peer: Peer, msg: ServerMessage) {
   peer.send(JSON.stringify(msg))
 }
 
-function broadcastState(roomCode: string) {
-  const game = getGame(roomCode)
+function broadcastState(roomCode: string, game: DosGameState | undefined = getGame(roomCode)) {
   if (!game) return
 
   const peers = roomPeers.get(roomCode)
@@ -325,7 +324,7 @@ export default defineWebSocketHandler({
       return
     }
 
-    let result: { events: AnimationEvent[], error?: string }
+    let result: { events: AnimationEvent[], beforeEffect?: DosGameState, error?: string }
 
     switch (msg.type) {
       case 'playCard':
@@ -352,6 +351,9 @@ export default defineWebSocketHandler({
       send(peer, { type: 'error', message: result.error })
       return
     }
+
+    // Put the played card on everyone's discard pile before its effect animates
+    if (result.beforeEffect) broadcastState(ctx.roomCode, result.beforeEffect)
 
     // Broadcast animations to all players
     for (const event of result.events) {

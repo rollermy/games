@@ -106,7 +106,7 @@ function processNext() {
   currentAnim.value = next
 
   switch (next.kind) {
-    case 'cardPlayed': scheduleNext(600); break
+    case 'cardPlayed': scheduleNext(0); break
     case 'giftPlayed': playGiftAnimation(); break
     case 'fairyGobble': playFairyGobbleAnimation(next.thiefIndex, next.victimIndex, next.stolenCardIndex); break
     case 'flip': playFlipAnimation(next.isNowFlipped); break
@@ -138,7 +138,7 @@ function playGiftAnimation() {
   giftGlitter.value = []
   giftFadingOut.value = false
 
-  later(() => { giftShaking.value = true }, 500)
+  later(() => { giftShaking.value = true }, 150)
 
   later(() => {
     giftShaking.value = false
@@ -150,9 +150,9 @@ function playGiftAnimation() {
       stars.push({ id: i, x: 0, y: 0, angle: (360 / 12) * i })
     }
     giftStars.value = stars
-  }, 2500)
+  }, 900)
 
-  later(() => { giftSubtitleVisible.value = true }, 3300)
+  later(() => { giftSubtitleVisible.value = true }, 1200)
 
   later(() => {
     for (let i = 0; i < 80; i++) {
@@ -164,16 +164,20 @@ function playGiftAnimation() {
           left: Math.random() * 100 + '%',
           size,
           color,
-          duration: Math.random() * 3 + 2,
+          duration: Math.random() * 1.2 + 1,
           delay: 0,
           opacity: Math.random() * 0.7 + 0.3
         }]
-      }, Math.random() * 1500)
+      }, Math.random() * 600)
     }
-  }, 2700)
+  }, 1000)
 
-  later(() => { giftFadingOut.value = true }, 6000)
-  scheduleNext(7000)
+  // The gifted card joins the recipient's hand as the overlay fades
+  later(() => {
+    giftFadingOut.value = true
+    if (flushDeferredState) flushDeferredState()
+  }, 2400)
+  scheduleNext(2800)
 }
 
 // ─── FAIRY GOBBLE ANIMATION ───
