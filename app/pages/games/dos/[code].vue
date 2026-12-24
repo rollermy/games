@@ -14,6 +14,7 @@ const {
   gameState,
   connected,
   animationQueue,
+  playedCard,
   error,
   roomInfo,
   gameStarted,
@@ -270,6 +271,7 @@ watch(animationQueue, (queue) => {
     <template v-else-if="phase === 'playing' && gameState">
       <GamesDosGame
         :state="gameState"
+        :played-card="playedCard"
         @play-card="playCard"
         @draw="draw"
         @pass="pass"

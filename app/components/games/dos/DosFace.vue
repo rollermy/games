@@ -1,6 +1,6 @@
 <script lang="ts">
-// Smiley kinds: smile, grin. Silly kinds: tongue, wonky.
-export type DosFaceKind = 'smile' | 'tongue' | 'grin' | 'wonky'
+// Smiley kinds: smile, grin. Silly kinds: tongue, wonky. Eating: munch.
+export type DosFaceKind = 'smile' | 'tongue' | 'grin' | 'wonky' | 'munch'
 </script>
 
 <script setup lang="ts">
@@ -21,7 +21,7 @@ defineProps<{ kind: DosFaceKind; x?: number; y?: number; scale?: number }>()
       <path d="M-1.5 -0.8 L-0.6 -0.5 L-1.5 -0.2" />
       <path d="M1.5 -0.8 L0.6 -0.5 L1.5 -0.2" />
     </template>
-    <template v-else-if="kind === 'grin'">
+    <template v-else-if="kind === 'grin' || kind === 'munch'">
       <path d="M-1.5 -0.4 Q-1 -1.1 -0.5 -0.4" />
       <path d="M0.5 -0.4 Q1 -1.1 1.5 -0.4" />
     </template>
@@ -36,6 +36,7 @@ defineProps<{ kind: DosFaceKind; x?: number; y?: number; scale?: number }>()
     </template>
     <path v-else-if="kind === 'grin'" d="M-1.2 0.3 Q0 1.9 1.2 0.3 Z" fill="#fff" stroke-width="0.3" />
     <path v-else-if="kind === 'wonky'" d="M-1 0.9 Q-0.5 0.4 0 0.9 Q0.5 1.4 1 0.7" />
+    <ellipse v-else-if="kind === 'munch'" class="dos-face-munch" cx="0" cy="1" rx="1.2" ry="1.1" fill="#7a2e1a" stroke-width="0.3" />
     <path v-else d="M-1.1 0.4 Q0 1.5 1.1 0.4" />
     <!-- rosy cheeks -->
     <circle cx="-1.8" cy="0.4" r="0.45" fill="#ff8fab" fill-opacity="0.55" stroke="none" />

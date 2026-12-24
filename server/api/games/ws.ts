@@ -352,11 +352,14 @@ export default defineWebSocketHandler({
       return
     }
 
-    // Put the played card on everyone's discard pile before its effect animates
-    if (result.beforeEffect) broadcastState(ctx.roomCode, result.beforeEffect)
-
     // Broadcast animations to all players
+    let beforeEffect = result.beforeEffect
     for (const event of result.events) {
+      // Put the played card on everyone's discard pile before its effect animates
+      if (beforeEffect && event.kind !== 'cardPlayed') {
+        broadcastState(ctx.roomCode, beforeEffect)
+        beforeEffect = undefined
+      }
       broadcastAnimation(ctx.roomCode, event)
     }
 

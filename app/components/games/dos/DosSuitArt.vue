@@ -11,14 +11,6 @@ const FLIPPED_FAIRIES: Record<string, { dress: string; shade: string }> = {
   indigo: { dress: '#3949ab', shade: '#1a237e' }
 }
 const fairy = computed(() => FLIPPED_FAIRIES[props.color])
-const waffleId = useId()
-const waffleFairy = {
-  dress: '#d9a044',
-  shade: '#c07a26',
-  skin: '#ffedbd',
-  dressFill: `url(#${waffleId}-light)`,
-  wingFill: `url(#${waffleId}-light)`
-}
 </script>
 
 <template>
@@ -40,18 +32,12 @@ const waffleFairy = {
     </template>
     <!-- Waffle suit: light waffle fairies -->
     <template v-else-if="color === 'yellow'">
-      <defs>
-        <pattern :id="`${waffleId}-light`" width="2.6" height="2.6" patternUnits="userSpaceOnUse">
-          <rect width="2.6" height="2.6" fill="#fff3cd" />
-          <rect x="0.5" y="0.5" width="1.6" height="1.6" rx="0.3" fill="#f0c878" />
-        </pattern>
-      </defs>
       <g class="waffle-fairies">
         <g transform="translate(18 25) scale(1.3)">
-          <GamesDosFairy v-bind="waffleFairy" face="smile" />
+          <GamesDosWaffleFairy face="smile" />
         </g>
         <g transform="translate(58 95) scale(-1.3 1.3)">
-          <GamesDosFairy v-bind="waffleFairy" face="tongue" :delay="-0.9" />
+          <GamesDosWaffleFairy face="tongue" :delay="-0.9" />
         </g>
       </g>
     </template>

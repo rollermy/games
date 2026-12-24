@@ -1,7 +1,7 @@
 import type { ClientGameState } from '../../server/game/dos/types'
 
 type AnimationEvent =
-  | { kind: 'cardPlayed'; card: { color: string; value: string } }
+  | { kind: 'cardPlayed'; card: { color: string; value: string }; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: { color: string; value: string } }
   | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
@@ -26,6 +26,7 @@ export function useGameSocket() {
   const gameState = ref<ClientGameState | null>(null)
   const connected = ref(false)
   const animationQueue = ref<AnimationEvent[]>([])
+  const playedCard = ref<Extract<AnimationEvent, { kind: 'cardPlayed' }> | null>(null)
   const error = ref<string | null>(null)
   const roomInfo = ref<{ code: string; hostName: string; status: string } | null>(null)
   const gameStarted = ref(false)
@@ -91,6 +92,8 @@ export function useGameSocket() {
             deferringState = true
             deferredState = null
           }
+          // While updates are deferred the hands on screen are out of date, so there is nothing to fly from
+          if (msg.event.kind === 'cardPlayed' && !deferringState) playedCard.value = msg.event
           animationQueue.value = [...animationQueue.value, msg.event]
           break
         case 'playerDisconnected':
@@ -190,6 +193,7 @@ export function useGameSocket() {
     gameState: readonly(gameState),
     connected: readonly(connected),
     animationQueue: readonly(animationQueue),
+    playedCard: readonly(playedCard),
     error: readonly(error),
     roomInfo: readonly(roomInfo),
     gameStarted: readonly(gameStarted),

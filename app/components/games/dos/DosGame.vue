@@ -35,6 +35,7 @@ interface ClientGameState {
 
 const props = defineProps<{
   state: ClientGameState
+  playedCard?: { card: Card; playerIndex: number; cardIndex: number } | null
 }>()
 
 const emit = defineEmits<{
@@ -145,6 +146,37 @@ const statusText = computed(() => {
   return turnText
 })
 
+// A played card flies from the hand to the discard pile, which shows the previous card until it lands
+const boardRef = ref<HTMLElement | null>(null)
+const discardRef = ref<HTMLElement | null>(null)
+const flight = ref<{ card: Card; previousTop: Card | null; style: Record<string, string> } | null>(null)
+let flightTimer: ReturnType<typeof setTimeout> | null = null
+
+// Arrives before the state that takes the card out of the hand, so it can still be measured there
+watch(() => props.playedCard, (played) => {
+  if (!played) return
+  const source = played.playerIndex === props.state.myIndex
+    ? boardRef.value?.querySelectorAll('.dos-my-area .dos-card')[played.cardIndex]
+    : boardRef.value?.querySelector(`[data-player-index="${played.playerIndex}"] .dos-hand`)
+  if (!source || !discardRef.value) return
+
+  const from = source.getBoundingClientRect()
+  const to = discardRef.value.getBoundingClientRect()
+  flight.value = {
+    card: played.card,
+    previousTop: props.state.discardTop,
+    style: {
+      '--flight-x': `${from.left + from.width / 2 - to.left - to.width / 2}px`,
+      '--flight-y': `${from.top + from.height / 2 - to.top - to.height / 2}px`,
+      animationDuration: `${DOS_PLAY_FLIGHT_MS}ms`
+    }
+  }
+  if (flightTimer) clearTimeout(flightTimer)
+  flightTimer = setTimeout(() => { flight.value = null }, DOS_PLAY_FLIGHT_MS)
+})
+
+const shownDiscardTop = computed(() => flight.value ? flight.value.previousTop : props.state.discardTop)
+
 // Auto-pass for unplayable drawn card
 const autoPassTimer = ref<ReturnType<typeof setTimeout> | null>(null)
 
@@ -164,6 +196,7 @@ watch(() => props.state.justDrawnCard, (jd) => {
 
 onUnmounted(() => {
   if (autoPassTimer.value) clearTimeout(autoPassTimer.value)
+  if (flightTimer) clearTimeout(flightTimer)
 })
 
 function getColorHex(color: string): string {
@@ -185,7 +218,7 @@ function needsDarkText(color: string): boolean {
 </script>
 
 <template>
-  <div class="dos-board">
+  <div ref="boardRef" class="dos-board">
     <!-- Opponents row -->
     <div class="dos-opponents-row">
       <div
@@ -230,7 +263,12 @@ function needsDarkText(color: string): boolean {
       <!-- Discard pile -->
       <div class="dos-pile">
         <span class="dos-pile-label">Discard</span>
-        <GamesDosCard v-if="state.discardTop" :card="state.discardTop" />
+        <div ref="discardRef" class="dos-discard-stack">
+          <GamesDosCard v-if="shownDiscardTop" :card="shownDiscardTop" />
+          <div v-if="flight" class="dos-card-flight" :style="flight.style">
+            <GamesDosCard :card="flight.card" />
+          </div>
+        </div>
         <div v-if="state.chosenWildColor && state.discardTop?.color === 'wild'" class="mt-1 text-center">
           <span
             class="inline-block px-2 py-1 rounded font-bold text-sm"

@@ -81,7 +81,7 @@ export type ServerMessage =
 
 // Animation events
 export type AnimationEvent =
-  | { kind: 'cardPlayed'; card: Card }
+  | { kind: 'cardPlayed'; card: Card; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: Card }
   | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: Card; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }

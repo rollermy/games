@@ -1,6 +1,6 @@
 <script setup lang="ts">
 type AnimationEvent =
-  | { kind: 'cardPlayed'; card: { color: string; value: string } }
+  | { kind: 'cardPlayed'; card: { color: string; value: string }; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: { color: string; value: string } }
   | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
@@ -106,7 +106,7 @@ function processNext() {
   currentAnim.value = next
 
   switch (next.kind) {
-    case 'cardPlayed': scheduleNext(0); break
+    case 'cardPlayed': scheduleNext(DOS_PLAY_FLIGHT_MS); break
     case 'giftPlayed': playGiftAnimation(); break
     case 'fairyGobble': playFairyGobbleAnimation(next.thiefIndex, next.victimIndex, next.stolenCardIndex); break
     case 'flip': playFlipAnimation(next.isNowFlipped); break
@@ -227,10 +227,10 @@ function playFairyGobbleAnimation(thiefIndex: number, victimIndex: number, stole
   const edge = edges[Math.floor(Math.random() * edges.length)]
   const startPos: Record<string, string> = {}
   switch (edge) {
-    case 'top': startPos.top = '-60px'; startPos.left = Math.random() * 80 + 10 + '%'; break
-    case 'right': startPos.right = '-60px'; startPos.top = Math.random() * 80 + 10 + '%'; break
-    case 'bottom': startPos.bottom = '-60px'; startPos.left = Math.random() * 80 + 10 + '%'; break
-    case 'left': startPos.left = '-60px'; startPos.top = Math.random() * 80 + 10 + '%'; break
+    case 'top': startPos.top = '-80px'; startPos.left = Math.random() * 80 + 10 + '%'; break
+    case 'right': startPos.left = 'calc(100% + 80px)'; startPos.top = Math.random() * 80 + 10 + '%'; break
+    case 'bottom': startPos.top = 'calc(100% + 80px)'; startPos.left = Math.random() * 80 + 10 + '%'; break
+    case 'left': startPos.left = '-80px'; startPos.top = Math.random() * 80 + 10 + '%'; break
   }
   fairyStyle.value = { ...startPos, transition: 'none' }
 
@@ -243,20 +243,19 @@ function playFairyGobbleAnimation(thiefIndex: number, victimIndex: number, stole
         const bfId = Date.now() + i
         const startEdge = edges[Math.floor(Math.random() * edges.length)]
         const style: Record<string, string> = {
-          width: '15px', height: '15px',
           transition: 'all 2s ease-in-out'
         }
         switch (startEdge) {
-          case 'top': style.top = '-20px'; style.left = Math.random() * 100 + '%'; break
-          case 'right': style.right = '-20px'; style.top = Math.random() * 100 + '%'; break
-          case 'bottom': style.bottom = '-20px'; style.left = Math.random() * 100 + '%'; break
-          case 'left': style.left = '-20px'; style.top = Math.random() * 100 + '%'; break
+          case 'top': style.top = '-40px'; style.left = Math.random() * 100 + '%'; break
+          case 'right': style.left = '100%'; style.top = Math.random() * 100 + '%'; break
+          case 'bottom': style.top = '100%'; style.left = Math.random() * 100 + '%'; break
+          case 'left': style.left = '-40px'; style.top = Math.random() * 100 + '%'; break
         }
         bgFairies.value = [...bgFairies.value, { id: bfId, style }]
 
         later(() => {
           bgFairies.value = bgFairies.value.map(f =>
-            f.id === bfId ? { ...f, style: { ...f.style, top: 30 + Math.random() * 40 + '%', left: 20 + Math.random() * 60 + '%', right: 'auto', bottom: 'auto' } } : f
+            f.id === bfId ? { ...f, style: { ...f.style, top: 30 + Math.random() * 40 + '%', left: 20 + Math.random() * 60 + '%' } } : f
           )
         }, 100)
 
@@ -748,9 +747,9 @@ defineExpose({ processNext })
     </div>
 
     <!-- Main fairy -->
-    <div class="dos-main-fairy" :style="fairyStyle">
-      <div class="dos-fairy-mouth" :class="{ eating: fairyEating }" />
-    </div>
+    <svg class="dos-main-fairy" :style="fairyStyle" viewBox="-14 -16 28 28" aria-hidden="true">
+      <GamesDosWaffleFairy :face="fairyEating ? 'munch' : fairyExiting ? 'tongue' : 'grin'" />
+    </svg>
 
     <!-- Fairy trails -->
     <div
@@ -769,12 +768,16 @@ defineExpose({ processNext })
     />
 
     <!-- Background fairies -->
-    <div
+    <svg
       v-for="bf in bgFairies"
       :key="bf.id"
       class="dos-bg-fairy"
       :style="bf.style"
-    />
+      viewBox="-14 -16 28 28"
+      aria-hidden="true"
+    >
+      <GamesDosWaffleFairy />
+    </svg>
   </div>
 
   <!-- ═══ FLIP ANIMATION ═══ -->

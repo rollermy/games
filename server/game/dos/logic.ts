@@ -362,7 +362,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
   state.discardPile.push(card)
   state.chosenWildColor = null
 
-  events.push({ kind: 'cardPlayed', card })
+  events.push({ kind: 'cardPlayed', card, playerIndex, cardIndex })
 
   // Handle Flip
   if (card.value === 'Flip') {
