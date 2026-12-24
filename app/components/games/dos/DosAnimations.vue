@@ -2,7 +2,7 @@
 type AnimationEvent =
   | { kind: 'cardPlayed'; card: { color: string; value: string }; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: { color: string; value: string } }
-  | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
+  | { kind: 'fairyGobble'; cardColor: string; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
   | { kind: 'waffleExchange'; playerIndex: number }
@@ -737,7 +737,7 @@ defineExpose({ processNext })
   </div>
 
   <!-- ═══ FAIRY GOBBLE ANIMATION ═══ -->
-  <div v-if="currentAnim?.kind === 'fairyGobble'" class="dos-fairy-overlay">
+  <div v-if="currentAnim?.kind === 'fairyGobble'" class="dos-fairy-overlay" :style="{ '--fairy-color': DOS_SUIT_FAIRIES[currentAnim.cardColor]?.dress ?? '#f0c878' }">
     <!-- Message -->
     <div class="dos-fairy-message" :style="{ opacity: fairyMessageVisible ? 1 : 0, transition: 'opacity 0.5s' }">
       FAIRY GOBBLE!
@@ -748,7 +748,7 @@ defineExpose({ processNext })
 
     <!-- Main fairy -->
     <svg class="dos-main-fairy" :style="fairyStyle" viewBox="-14 -16 28 28" aria-hidden="true">
-      <GamesDosWaffleFairy :face="fairyEating ? 'munch' : fairyExiting ? 'tongue' : 'grin'" />
+      <GamesDosSuitFairy :color="currentAnim.cardColor" :face="fairyEating ? 'munch' : fairyExiting ? 'tongue' : 'grin'" />
     </svg>
 
     <!-- Fairy trails -->
@@ -776,7 +776,7 @@ defineExpose({ processNext })
       viewBox="-14 -16 28 28"
       aria-hidden="true"
     >
-      <GamesDosWaffleFairy />
+      <GamesDosSuitFairy :color="currentAnim.cardColor" />
     </svg>
   </div>
 

@@ -406,7 +406,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
         beforeEffect = snapshotBeforeEffect(state)
         const randomIdx = Math.floor(Math.random() * state.hands[opponentIndex].length)
         const stolenCard = state.hands[opponentIndex].splice(randomIdx, 1)[0]
-        events.push({ kind: 'fairyGobble', thiefIndex: playerIndex, victimIndex: opponentIndex, stolenCard, stolenCardIndex: randomIdx })
+        events.push({ kind: 'fairyGobble', cardColor: card.color, thiefIndex: playerIndex, victimIndex: opponentIndex, stolenCard, stolenCardIndex: randomIdx })
       }
       nextPlayer(state)
     } else {
@@ -630,7 +630,7 @@ export function handleChooseTarget(state: DosGameState, playerIndex: number, tar
     if (state.hands[targetIndex].length > 0) {
       const randomIdx = Math.floor(Math.random() * state.hands[targetIndex].length)
       const stolenCard = state.hands[targetIndex].splice(randomIdx, 1)[0]
-      events.push({ kind: 'fairyGobble', thiefIndex: playerIndex, victimIndex: targetIndex, stolenCard, stolenCardIndex: randomIdx })
+      events.push({ kind: 'fairyGobble', cardColor: state.discardPile[state.discardPile.length - 1].color, thiefIndex: playerIndex, victimIndex: targetIndex, stolenCard, stolenCardIndex: randomIdx })
     }
   }
 

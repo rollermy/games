@@ -3,7 +3,7 @@ import type { ClientGameState } from '../../server/game/dos/types'
 type AnimationEvent =
   | { kind: 'cardPlayed'; card: { color: string; value: string }; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: { color: string; value: string } }
-  | { kind: 'fairyGobble'; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
+  | { kind: 'fairyGobble'; cardColor: string; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
   | { kind: 'flip'; isNowFlipped: boolean }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
   | { kind: 'waffleExchange'; playerIndex: number }

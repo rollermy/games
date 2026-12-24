@@ -4,13 +4,7 @@
 // (The other normal-side suits carry their raspberry, leaf or blueberry theme in the card texture.)
 const props = defineProps<{ color: string }>()
 
-const FLIPPED_FAIRIES: Record<string, { dress: string; shade: string }> = {
-  lavender: { dress: '#ba68c8', shade: '#4a148c' },
-  skyblue: { dress: '#4fc3f7', shade: '#01579b' },
-  teal: { dress: '#26a69a', shade: '#004d40' },
-  indigo: { dress: '#3949ab', shade: '#1a237e' }
-}
-const fairy = computed(() => FLIPPED_FAIRIES[props.color])
+const fairy = computed(() => DOS_SUIT_FAIRIES[props.color])
 </script>
 
 <template>
