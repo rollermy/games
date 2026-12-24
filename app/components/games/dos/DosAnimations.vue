@@ -323,12 +323,14 @@ function playFairyGobbleAnimation(thiefIndex: number, victimIndex: number, stole
         doomedOpponentMap.value = copy
       }
     }
-    later(() => {
-      if (flushDeferredState) flushDeferredState()
-      if (hiddenMyIndices) hiddenMyIndices.value = []
-      if (hiddenOpponentMap) hiddenOpponentMap.value = {}
-    }, 300)
   }, 4200)
+
+  // Not nested in the timer above: in a paused tab, scheduleNext would clear it before it ran
+  later(() => {
+    if (flushDeferredState) flushDeferredState()
+    if (hiddenMyIndices) hiddenMyIndices.value = []
+    if (hiddenOpponentMap) hiddenOpponentMap.value = {}
+  }, 4500)
 
   later(() => {
     fairyEating.value = false
