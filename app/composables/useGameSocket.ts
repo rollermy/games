@@ -4,7 +4,7 @@ type AnimationEvent =
   | { kind: 'cardPlayed'; card: { color: string; value: string }; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: { color: string; value: string } }
   | { kind: 'fairyGobble'; cardColor: string; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
-  | { kind: 'flip'; isNowFlipped: boolean }
+  | { kind: 'flip'; isNowFlipped: boolean; from: { color: string; value: string }; to: { color: string; value: string } }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
   | { kind: 'waffleExchange'; playerIndex: number }
   | { kind: 'victory'; winnerIndex: number; winnerName: string }

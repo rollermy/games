@@ -368,7 +368,7 @@ export function handlePlayCard(state: DosGameState, playerIndex: number, cardInd
   if (card.value === 'Flip') {
     state.isFlipped = !state.isFlipped
     transformAllCards(state)
-    events.push({ kind: 'flip', isNowFlipped: state.isFlipped })
+    events.push({ kind: 'flip', isNowFlipped: state.isFlipped, from: card, to: state.discardPile[state.discardPile.length - 1] })
     nextPlayer(state)
   }
   // Handle Gift — requires target selection

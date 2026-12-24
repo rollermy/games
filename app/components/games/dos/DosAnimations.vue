@@ -3,7 +3,7 @@ type AnimationEvent =
   | { kind: 'cardPlayed'; card: { color: string; value: string }; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: { color: string; value: string } }
   | { kind: 'fairyGobble'; cardColor: string; thiefIndex: number; victimIndex: number; stolenCard: { color: string; value: string }; stolenCardIndex: number }
-  | { kind: 'flip'; isNowFlipped: boolean }
+  | { kind: 'flip'; isNowFlipped: boolean; from: { color: string; value: string }; to: { color: string; value: string } }
   | { kind: 'halfItUp'; removedCards: { color: string; value: string }[][] }
   | { kind: 'waffleExchange'; playerIndex: number }
   | { kind: 'victory'; winnerIndex: number; winnerName: string }
@@ -387,9 +387,9 @@ function playFlipAnimation(isNowFlipped: boolean) {
       later(() => {
         flipLights.value = flipLights.value.filter(l => l.id !== Date.now() + i)
       }, 1000)
-    }, i * 100)
+    }, i * 60)
   }
-  scheduleNext(4000)
+  scheduleNext(2800)
 }
 
 // ─── HALF IT UP ANIMATION ───
@@ -476,6 +476,11 @@ function playHalfItUpAnimation(removedCards: { color: string; value: string }[][
       oppCardPositionsMap[opp.index] = positions
     }
 
+    // Where the 60x90 flying cards end up: centered on the discard pile
+    const pile = document.querySelector('.dos-discard-stack')?.getBoundingClientRect()
+    const endLeft = pile ? (pile.left + pile.width / 2 - 30) / window.innerWidth * 100 : 48
+    const endTop = pile ? (pile.top + pile.height / 2 - 45) / window.innerHeight * 100 : 45
+
     // Stop the doomed glow
     if (doomedMyIndices) doomedMyIndices.value = []
     if (doomedOpponentMap) doomedOpponentMap.value = {}
@@ -556,8 +561,8 @@ function playHalfItUpAnimation(removedCards: { color: string; value: string }[][
               const progress = glitterCount / 12
               const dot = {
                 id: Date.now() + i * 1000 + glitterCount * 10 + g,
-                left: (startLeft + (50 - startLeft) * progress + (Math.random() - 0.5) * 5) + '%',
-                top: (startTop + (45 - startTop) * progress + (Math.random() - 0.5) * 4) + '%',
+                left: (startLeft + (endLeft - startLeft) * progress + (Math.random() - 0.5) * 5) + '%',
+                top: (startTop + (endTop - startTop) * progress + (Math.random() - 0.5) * 4) + '%',
                 size: Math.random() * 7 + 4,
                 color: dotColor
               }
@@ -574,8 +579,8 @@ function playHalfItUpAnimation(removedCards: { color: string; value: string }[][
               ...c,
               style: {
                 ...c.style,
-                left: '48%',
-                top: '45%',
+                left: endLeft + '%',
+                top: endTop + '%',
                 opacity: '0.5',
                 transform: `scale(0.4) rotate(${Math.random() * 360 - 180}deg)`,
                 transition: 'all 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
@@ -785,10 +790,13 @@ defineExpose({ processNext })
     <div class="dos-flip-message">FLIP CARD PLAYED!</div>
     <p class="dos-flip-subtitle">{{ flipSubtitleText }}</p>
 
-    <!-- Flipping card visual -->
+    <!-- The played card, with its color on the other side of the deck on its back -->
     <div class="dos-flipping-card">
-      <div class="dos-card" :class="currentAnim.isNowFlipped ? 'red' : 'lavender'">
-        <span>{{ currentAnim.isNowFlipped ? '+2' : '+5' }}</span>
+      <div class="dos-flip-face">
+        <GamesDosCard :card="currentAnim.from" />
+      </div>
+      <div class="dos-flip-face back">
+        <GamesDosCard :card="currentAnim.to" />
       </div>
     </div>
 

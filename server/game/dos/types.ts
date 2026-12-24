@@ -84,7 +84,7 @@ export type AnimationEvent =
   | { kind: 'cardPlayed'; card: Card; playerIndex: number; cardIndex: number }
   | { kind: 'giftPlayed'; recipientIndex: number; giftCard: Card }
   | { kind: 'fairyGobble'; cardColor: string; thiefIndex: number; victimIndex: number; stolenCard: Card; stolenCardIndex: number }
-  | { kind: 'flip'; isNowFlipped: boolean }
+  | { kind: 'flip'; isNowFlipped: boolean; from: Card; to: Card }
   | { kind: 'halfItUp'; removedCards: Card[][] }
   | { kind: 'waffleExchange'; playerIndex: number }
   | { kind: 'victory'; winnerIndex: number; winnerName: string }
